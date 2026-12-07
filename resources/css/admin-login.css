@@ -1,325 +1,152 @@
 /* ==========================================================================
-   QARVEXA Arena Hub — Admin Login
+   QARVEXA Arena Hub — Admin Login (Light Modern Clean)
    --------------------------------------------------------------------------
-   Stylesheet khusus halaman login admin.
-   Dipisah dari view Blade agar mudah dirawat dan tidak menumpuk <style> inline.
-
-   Struktur file:
-     1. Import engine Tailwind
-     2. Design token  (@theme)
-     3. Base layer
-     4. Component layer
-     5. Utility layer
+   Diselaraskan penuh dengan palet, tipografi, radius, dan hierarki tombol
+   halaman publik QARVEXA (resources/css/home.css).
    ========================================================================== */
 
 @import 'tailwindcss';
 
-/* Utilities yang dipakai di view ikut di-*generate* oleh Tailwind. */
-@source '../views/admin/**/*.blade.php';
+@source '../views/admin/login.blade.php';
 
-/* --------------------------------------------------------------------------
-   2. DESIGN TOKEN
-   -------------------------------------------------------------------------- */
 @theme {
-    /* --- Primary (oranye) --- */
-    --color-primary: #ffb59a;
-    --color-primary-container: #ff6b2c;
-    --color-primary-fixed: #ffdbcf;
-    --color-primary-fixed-dim: #ffb59a;
-    --color-on-primary: #5b1b00;
-    --color-on-primary-container: #5c1c00;
-    --color-on-primary-fixed: #380d00;
-    --color-on-primary-fixed-variant: #802900;
-    --color-inverse-primary: #a83900;
+    /* --- Tipografi (sama persis dengan home.css) --- */
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-headline: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-    /* --- Secondary (biru) --- */
-    --color-secondary: #7bd0ff;
-    --color-secondary-container: #00a6e0;
-    --color-secondary-fixed: #c4e7ff;
-    --color-secondary-fixed-dim: #7bd0ff;
-    --color-on-secondary: #00354a;
-    --color-on-secondary-container: #00374d;
-    --color-on-secondary-fixed: #001e2c;
-    --color-on-secondary-fixed-variant: #004c69;
+    /* --- Palet Light Modern Clean (Cyan & Putih) --- */
+    --color-surface-dim: #e1f4f7;
+    --color-surface: #f2fbfc;
+    --color-surface-raised: #ffffff;
+    --color-surface-card: #ffffff;
+    --color-surface-card-subtle: #e6f7f9;
+    --color-surface-border: #cbe7ec;
+    --color-control-border: #6b8f99;
 
-    /* --- Tertiary (indigo) --- */
-    --color-tertiary: #bec2ff;
-    --color-tertiary-container: #8d93e1;
-    --color-tertiary-fixed: #e0e0ff;
-    --color-tertiary-fixed-dim: #bec2ff;
-    --color-on-tertiary: #22286f;
-    --color-on-tertiary-container: #232970;
-    --color-on-tertiary-fixed: #090e5b;
-    --color-on-tertiary-fixed-variant: #394087;
+    --color-accent-cyan: #006b7d;
+    --color-accent-cyan-hover: #005463;
+    --color-accent-cyan-bright: #06b6d4;
+    --color-on-surface: #0b1230;
+    --color-on-surface-muted: #39555d;
+    --color-on-surface-subtle: #5a7680;
 
-    /* --- Surface (kebiruan gelap) --- */
-    --color-background: #0c0f32;
-    --color-surface: #0c0f32;
-    --color-surface-dim: #0c0f32;
-    --color-surface-bright: #33365a;
-    --color-surface-tint: #ffb59a;
-    --color-surface-variant: #2f3256;
-    --color-surface-container-lowest: #070a2d;
-    --color-surface-container-low: #15183b;
-    --color-surface-container: #191c3f;
-    --color-surface-container-high: #24274a;
-    --color-surface-container-highest: #2f3256;
+    --color-error: #b3261e;
+    --color-error-surface: #fff5f5;
+    --color-error-border: #e5a5a0;
 
-    /* --- On-surface / outline --- */
-    --color-on-background: #e0e0ff;
-    --color-on-surface: #e0e0ff;
-    --color-on-surface-variant: #e2bfb3;
-    --color-outline: #a98a7f;
-    --color-outline-variant: #594139;
-    --color-inverse-surface: #e0e0ff;
-    --color-inverse-on-surface: #2a2d51;
-
-    /* --- Error --- */
-    --color-error: #ffb4ab;
-    --color-error-container: #93000a;
-    --color-on-error: #690005;
-    --color-on-error-container: #ffdad6;
-
-    /* --- Font family --- */
-    --font-display: 'Outfit', ui-sans-serif, system-ui, sans-serif;
-    --font-display-mobile: 'Outfit', ui-sans-serif, system-ui, sans-serif;
-    --font-headline: 'Outfit', ui-sans-serif, system-ui, sans-serif;
-    --font-headline-lg: 'Outfit', ui-sans-serif, system-ui, sans-serif;
-    --font-headline-md: 'Outfit', ui-sans-serif, system-ui, sans-serif;
-    --font-headline-sm: 'Outfit', ui-sans-serif, system-ui, sans-serif;
-    --font-label: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-    --font-label-lg: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-    --font-label-md: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-    --font-label-tag: 'Outfit', ui-sans-serif, system-ui, sans-serif;
-    --font-body: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-    --font-body-lg: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-    --font-body-md: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-    --font-body-sm: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-
-    /* --- Font size --- */
-    --text-display: 64px;
-    --text-display--line-height: 72px;
-    --text-display--letter-spacing: -0.03em;
-    --text-display--font-weight: 800;
-    --text-display-mobile: 40px;
-    --text-display-mobile--line-height: 48px;
-    --text-display-mobile--letter-spacing: -0.02em;
-    --text-display-mobile--font-weight: 800;
-    --text-headline-lg: 44px;
-    --text-headline-lg--line-height: 52px;
-    --text-headline-lg--letter-spacing: -0.02em;
-    --text-headline-lg--font-weight: 700;
-    --text-headline-lg-mobile: 32px;
-    --text-headline-lg-mobile--line-height: 40px;
-    --text-headline-lg-mobile--letter-spacing: -0.01em;
-    --text-headline-lg-mobile--font-weight: 700;
-    --text-headline-md: 28px;
-    --text-headline-md--line-height: 36px;
-    --text-headline-md--letter-spacing: -0.01em;
-    --text-headline-md--font-weight: 700;
-    --text-headline-sm: 22px;
-    --text-headline-sm--line-height: 30px;
-    --text-headline-sm--letter-spacing: 0em;
-    --text-headline-sm--font-weight: 600;
-    --text-body-lg: 18px;
-    --text-body-lg--line-height: 28px;
-    --text-body-lg--font-weight: 400;
-    --text-body-md: 15px;
-    --text-body-md--line-height: 24px;
-    --text-body-md--font-weight: 400;
-    --text-body-sm: 13px;
-    --text-body-sm--line-height: 20px;
-    --text-body-sm--font-weight: 400;
-    --text-label-lg: 14px;
-    --text-label-lg--line-height: 20px;
-    --text-label-lg--letter-spacing: 0.02em;
-    --text-label-lg--font-weight: 700;
-    --text-label-md: 12px;
-    --text-label-md--line-height: 16px;
-    --text-label-md--letter-spacing: 0.04em;
-    --text-label-md--font-weight: 600;
-    --text-label-tag: 11px;
-    --text-label-tag--line-height: 14px;
-    --text-label-tag--letter-spacing: 0.12em;
-    --text-label-tag--font-weight: 700;
-
-    /* --- Spacing --- */
-    --spacing-space-xs: 0.25rem;
-    --spacing-space-sm: 0.5rem;
-    --spacing-space-md: 1rem;
-    --spacing-space-lg: 1.5rem;
-    --spacing-space-xl: 2.5rem;
-    --spacing-space-2xl: 4rem;
-    --spacing-gutter-sm: 1rem;
-    --spacing-gutter: 1.5rem;
-    --spacing-margin-mobile: 1.25rem;
-    --spacing-margin-desktop: 4rem;
-
-    /* --- Border radius --- */
-    --radius-card: 1rem;
-    --radius-panel: 2rem;
-    --radius-hero: 3rem;
+    --shadow-panel: 0 24px 48px -32px rgba(11, 18, 48, 0.22), 0 6px 18px -12px rgba(0, 107, 125, 0.12);
 }
 
-/* --------------------------------------------------------------------------
-   3. BASE
-   -------------------------------------------------------------------------- */
 @layer base {
     html {
-        color-scheme: dark;
+        color-scheme: light;
         scroll-behavior: smooth;
     }
 
     body {
-        @apply bg-background font-body-md text-body-md text-on-surface antialiased;
+        @apply bg-surface font-sans text-sm text-on-surface-muted antialiased;
     }
 
-    /* Ikon Material Symbols */
+    a[href],
+    button:not(:disabled),
+    select:not(:disabled),
+    input[type='checkbox']:not(:disabled),
+    input[type='radio']:not(:disabled),
+    label[for] {
+        cursor: pointer;
+    }
+
+    :disabled,
+    [aria-disabled='true'] {
+        cursor: not-allowed;
+    }
+
     .material-symbols-outlined {
         @apply select-none align-middle;
     }
 
-    ::-webkit-scrollbar {
-        @apply hidden;
-    }
-
     :focus-visible {
-        @apply outline-2 outline-offset-2 outline-secondary;
+        outline: 2px solid var(--color-accent-cyan);
+        outline-offset: 2px;
     }
 }
 
-/* --------------------------------------------------------------------------
-   4. COMPONENT
-   -------------------------------------------------------------------------- */
 @layer components {
-    /* --- Latar halaman --- */
-    .orbital-rings {
-        @apply pointer-events-none absolute -top-24 left-1/2 h-[720px] w-[720px]
-               -translate-x-1/2 opacity-40;
+    .auth-shell {
+        @apply mx-auto flex min-h-screen w-full max-w-5xl flex-col justify-between px-4 py-6 sm:px-6 sm:py-8 lg:px-8;
     }
 
     .auth-card {
-        @apply relative z-10 w-full overflow-hidden rounded-panel
-               bg-surface-container-low/90 shadow-[0_24px_64px_rgba(7,10,45,0.7)]
-               backdrop-blur-2xl;
+        @apply w-full overflow-hidden rounded-3xl border border-surface-border bg-surface-raised shadow-panel;
     }
 
     .auth-card__brand {
-        @apply relative flex flex-col justify-between overflow-hidden
-               bg-gradient-to-b from-surface-container to-surface-container-lowest
-               p-space-lg md:p-space-xl lg:col-span-5;
+        @apply flex flex-col justify-between border-b border-surface-border bg-surface-card-subtle/60 p-6 sm:p-8 lg:col-span-5 lg:border-r lg:border-b-0;
     }
 
     .auth-card__form {
-        @apply flex flex-col justify-between bg-surface-container-low
-               p-space-lg md:p-space-xl lg:col-span-7;
-    }
-
-    .glow-blob {
-        @apply pointer-events-none absolute rounded-full blur-3xl;
-    }
-
-    /* --- Badge & chip --- */
-    .status-pill {
-        @apply inline-flex items-center gap-space-xs rounded-full
-               bg-surface-container-highest/80 px-space-md py-1
-               font-label-tag text-label-tag uppercase tracking-widest text-secondary;
-    }
-
-    .telemetry-tile {
-        @apply rounded-card bg-surface-container-high/50 p-space-sm text-center;
-    }
-
-    .preset-chip {
-        @apply flex items-center gap-1.5 rounded-full bg-surface-container-high
-               px-space-md py-1.5 font-label-md text-label-md text-on-surface
-               transition-colors hover:bg-surface-bright;
+        @apply flex flex-col justify-between bg-surface-raised p-6 sm:p-8 lg:col-span-7 lg:p-10;
     }
 
     /* --- Form --- */
     .field {
-        @apply space-y-space-xs;
+        @apply space-y-1.5;
     }
 
     .field__label {
-        @apply flex items-center gap-1.5 font-label-md text-label-md
-               font-semibold text-on-surface;
+        @apply flex items-center gap-2 text-xs font-semibold text-on-surface;
     }
 
     .field__input {
-        @apply w-full rounded-full bg-surface-container-high/80 px-space-lg py-3.5
-               pr-12 font-body-md text-body-md text-on-surface outline-none
-               transition-all duration-200;
+        @apply min-h-[44px] w-full rounded-xl border border-control-border bg-surface-raised px-3.5 py-2.5 pr-11
+               text-sm text-on-surface transition-colors placeholder:text-on-surface-subtle/75;
     }
 
-    .field__input::placeholder {
-        @apply text-on-surface-variant/40;
+    .field__input:hover {
+        @apply border-accent-cyan;
     }
 
     .field__input:focus {
-        @apply bg-surface-container-highest shadow-[0_0_16px_rgba(0,166,224,0.35)];
+        @apply border-accent-cyan ring-2 ring-accent-cyan-bright/25 outline-none;
     }
 
     .field__input[aria-invalid='true'] {
-        @apply border border-error/70 bg-error-container/10;
+        @apply border-error bg-error-surface;
     }
 
     .field__icon {
-        @apply pointer-events-none absolute right-4 top-1/2 flex -translate-y-1/2
-               items-center text-on-surface-variant;
-    }
-
-    .field__hint {
-        @apply font-label-tag text-label-tag uppercase tracking-wider text-secondary;
+        @apply pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-on-surface-subtle;
     }
 
     .field__error {
-        @apply font-label-md text-label-md text-error;
+        @apply text-xs font-medium text-error;
     }
 
     .alert-error {
-        @apply flex items-start gap-space-sm rounded-card border border-error/40
-               bg-error-container/20 px-space-md py-space-sm text-error;
+        @apply flex items-start gap-2.5 rounded-xl border border-error-border bg-error-surface px-4 py-3 text-xs text-error;
     }
 
-    /* --- Panel clearance akses --- */
-    .clearance-card {
-        @apply flex items-center gap-space-md rounded-card border border-secondary/20
-               bg-surface-container-highest/40 px-space-md py-space-sm;
-    }
-
-    .clearance-level {
-        @apply shrink-0 rounded-full bg-primary-container px-space-sm py-0.5
-               font-label-tag text-label-tag uppercase text-on-primary-container;
-    }
-
-    /* --- Tombol --- */
+    /* --- Tombol utama (6.18:1 kontras putih di atas #006b7d) --- */
     .btn-primary {
-        @apply flex w-full items-center justify-center gap-space-sm rounded-full
-               bg-primary-container px-space-lg py-4 font-label-lg text-label-lg
-               text-on-primary-container shadow-[0_8px_24px_rgba(255,107,44,0.45)]
-               transition-all duration-200 hover:bg-primary-container/90
-               hover:shadow-[0_12px_28px_rgba(255,107,44,0.6)]
-               active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70;
+        @apply inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full
+               bg-accent-cyan px-6 py-3 font-sans text-sm font-semibold text-white
+               transition-colors duration-200 hover:bg-accent-cyan-hover
+               active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-65;
+    }
+
+    .preset-chip {
+        @apply inline-flex min-h-[44px] w-full items-center justify-between gap-3 rounded-xl
+               border border-surface-border bg-surface-raised px-4 py-2.5 text-left text-xs
+               font-medium text-on-surface transition-colors hover:border-accent-cyan hover:bg-surface-card-subtle/60;
     }
 }
 
-/* --------------------------------------------------------------------------
-   5. UTILITY
-   -------------------------------------------------------------------------- */
-@layer utilities {
-    /* Cincin orbit mascot berputar sangat lambat */
-    .animate-orbit {
-        animation: orbit-spin 40s linear infinite;
-    }
-
-    @keyframes orbit-spin {
-        from {
-            transform: rotate(0deg);
-        }
-
-        to {
-            transform: rotate(360deg);
-        }
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
     }
 }

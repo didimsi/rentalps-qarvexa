@@ -20,38 +20,36 @@
     data-timezone="{{ $adminTimezone ?? 'Asia/Jakarta' }}"
     data-timezone-label="{{ $adminTimezoneLabel ?? 'WIB' }}">
     <div class="flex items-center gap-space-md">
-        <button class="icon-button hidden max-lg:flex" type="button" data-sidebar-toggle aria-label="{{ __('Buka menu') }}">
-            <span class="material-symbols-outlined">menu</span>
+        <button class="icon-button hidden min-h-[44px] min-w-[44px] max-lg:flex" type="button" data-sidebar-toggle aria-label="{{ __('Buka menu navigasi') }}">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
         </button>
 
         <div class="topbar__breadcrumb">
-            <span class="material-symbols-outlined text-lg text-outline">lan</span>
+            <span class="material-symbols-outlined text-lg text-outline" aria-hidden="true">lan</span>
             <span>{{ $node['branch'] }}</span>
             <span class="text-outline/50">/</span>
-            <span class="text-on-surface">{{ $pageTitle }}</span>
+            <span class="font-semibold text-on-surface">{{ $pageTitle }}</span>
         </div>
 
         <div class="topbar__shift">
-            <span class="h-1.5 w-1.5 rounded-full bg-primary-container"></span>
             <span data-shift-label>{{ $activeShift['label'] }}</span>
         </div>
     </div>
 
     <div class="topbar__actions">
-        <span class="hidden text-body-sm text-body-sm tabular-nums text-outline sm:block" data-clock>--:--:--</span>
-
-        <button class="icon-button" type="button" aria-label="{{ __('Notifikasi') }}">
-            <span class="material-symbols-outlined">notifications</span>
-            <span class="icon-button__dot"></span>
-        </button>
+        <span class="hidden text-body-sm tabular-nums text-outline sm:block" data-clock>--:--:--</span>
 
         <div class="user-chip">
             <div class="hidden text-right leading-tight sm:block">
-                <div class="text-label-md text-label-md text-on-surface">{{ $operator['name'] }}</div>
+                <div class="text-label-md font-semibold text-on-surface">{{ $operator['name'] }}</div>
                 <div class="text-[11px] tracking-wide text-outline">{{ $operator['role'] }}</div>
             </div>
 
-            <img class="h-8 w-8 rounded-full object-cover" src="{{ $operator['avatar'] }}" alt="{{ __('Foto operator :name', ['name' => $operator['name']]) }}">
+            <img class="h-8 w-8 rounded-full object-cover"
+                src="{{ $operator['avatar'] }}"
+                alt="{{ __('Foto operator :name', ['name' => $operator['name']]) }}"
+                width="32"
+                height="32">
         </div>
     </div>
 </header>

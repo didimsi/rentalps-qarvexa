@@ -89,11 +89,7 @@
     --color-on-error: #690005;
     --color-on-error-container: #ffdad6;
 
-    /* --- Font family ---
-       Dua keluarga saja, satu peran masing-masing:
-         Manrope  -> judul, wordmark, angka besar (karakter tegas, geometris)
-         Inter    -> seluruh UI, label, paragraf, dan angka kecil
-       Bukan 3 keluarga seperti desain awal, itu yang bikin terasa ramai. */
+    /* --- Font family (diselaraskan dengan home.css) --- */
     --font-display: 'Manrope', ui-sans-serif, system-ui, sans-serif;
     --font-display-mobile: 'Manrope', ui-sans-serif, system-ui, sans-serif;
     --font-headline: 'Manrope', ui-sans-serif, system-ui, sans-serif;
@@ -108,6 +104,7 @@
     --font-body-lg: 'Inter', ui-sans-serif, system-ui, sans-serif;
     --font-body-md: 'Inter', ui-sans-serif, system-ui, sans-serif;
     --font-body-sm: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
     /* --- Font size ---
        Skala diperkecil & rapat. Perbedaan antar tingkat sengaja tipis supaya
@@ -178,37 +175,29 @@
 }
 
 /* --------------------------------------------------------------------------
-   2b. LIGHT THEME SCOPE — Dashboard (Aqua Studio)
-   --------------------------------------------------------------------------
-   Palet mengikuti logo QARVEXA: cyan (#00F9FD), oranye (#FF6B2C), navy
-   (#010930). Token hanya aktif saat <html class="theme-light">, jadi halaman
-   admin lain yang tidak memakai class ini tetap bertema gelap.
-
-   Arah "Aqua Studio": cyan jadi aksen utama, permukaan aqua sangat muda,
-   teks navy. Oranye dipakai khusus status peringatan agar makna alert tidak
-   tertukar dengan status normal. Sidebar tetap navy gelap dengan efek glossy.
+   2b. LIGHT THEME SCOPE — Light Modern Clean (selaras home.css)
    -------------------------------------------------------------------------- */
 html.theme-light {
     color-scheme: light;
 
-    /* --- Primary (cyan sebagai aksen utama) --- */
-    --color-primary: #007a8f;
-    --color-primary-container: #06b6d4;
-    --color-primary-fixed: #c9f8fd;
+    /* --- Primary (cyan pekat: 6.18:1 putih di atas #006b7d) --- */
+    --color-primary: #006b7d;
+    --color-primary-container: #006b7d;
+    --color-primary-fixed: #e6f7f9;
     --color-primary-fixed-dim: #7bd0ff;
     --color-on-primary: #ffffff;
-    --color-on-primary-container: #002b33;
+    --color-on-primary-container: #ffffff;
     --color-on-primary-fixed: #002b33;
     --color-on-primary-fixed-variant: #005468;
     --color-inverse-primary: #7bd0ff;
 
-    /* --- Secondary (cyan pekat untuk status) --- */
+    /* --- Secondary (cyan untuk status) --- */
     --color-secondary: #006b7d;
-    --color-secondary-container: #22c3d9;
-    --color-secondary-fixed: #c9f8fd;
+    --color-secondary-container: #06b6d4;
+    --color-secondary-fixed: #e6f7f9;
     --color-secondary-fixed-dim: #7bd0ff;
     --color-on-secondary: #ffffff;
-    --color-on-secondary-container: #00303a;
+    --color-on-secondary-container: #002b33;
     --color-on-secondary-fixed: #00202a;
     --color-on-secondary-fixed-variant: #005468;
 
@@ -222,27 +211,27 @@ html.theme-light {
     --color-on-tertiary-fixed: #090e5b;
     --color-on-tertiary-fixed-variant: #394087;
 
-    /* --- Surface (biru muda selaras sidebar glossy) --- */
-    --color-background: #e9f5fb;
-    --color-surface: #e9f5fb;
-    --color-surface-dim: #d9edf7;
+    /* --- Surface (palet Light Modern Clean, identik dengan home.css) --- */
+    --color-background: #f2fbfc;
+    --color-surface: #f2fbfc;
+    --color-surface-dim: #e1f4f7;
     --color-surface-bright: #ffffff;
     --color-surface-tint: #06b6d4;
-    --color-surface-variant: #d3e8f3;
+    --color-surface-variant: #d7eff3;
     --color-surface-container-lowest: #ffffff;
-    --color-surface-container-low: #fffdfb;
-    --color-surface-container: #e0f0f8;
-    --color-surface-container-high: #d2e8f3;
-    --color-surface-container-highest: #c4dfee;
+    --color-surface-container-low: #ffffff;
+    --color-surface-container: #e6f7f9;
+    --color-surface-container-high: #d7eff3;
+    --color-surface-container-highest: #cbe7ec;
 
-    /* --- On-surface / outline (navy logo) --- */
+    /* --- On-surface / outline (kontras AA terverifikasi) --- */
     --color-on-background: #0b1230;
     --color-on-surface: #0b1230;
-    --color-on-surface-variant: #3f5c63;
-    --color-outline: #54717a;
-    --color-outline-variant: #b9dce1;
+    --color-on-surface-variant: #39555d;
+    --color-outline: #5a7680;
+    --color-outline-variant: #6b8f99;
     --color-inverse-surface: #0b1230;
-    --color-inverse-on-surface: #eefafb;
+    --color-inverse-on-surface: #f2fbfc;
 
     /* --- Error --- */
     --color-error: #b3261e;
@@ -254,13 +243,13 @@ html.theme-light {
     --color-alert: #c2410c;
     --color-alert-container: #ff6b2c;
 
-    /* --- Tipografi dashboard --- */
-    --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-    --font-display-mobile: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-    --font-headline: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-    --font-headline-lg: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-    --font-headline-md: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-    --font-headline-sm: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    /* --- Tipografi dashboard (Manrope + Inter + JetBrains Mono) --- */
+    --font-display: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --font-display-mobile: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --font-headline: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --font-headline-lg: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --font-headline-md: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --font-headline-sm: 'Manrope', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -331,21 +320,19 @@ html.theme-light.theme-sunset {
 }
 
 html.theme-light.theme-sunset .sidebar {
-    --color-on-surface: #3a1d0b;
+    --color-on-surface: #2b1608;
     --color-on-surface-variant: #6b4a33;
     --color-outline: #8a6a52;
     --color-outline-variant: #ddc1a8;
-    --color-primary: #c2410c;
-    --color-primary-container: #f97316;
+    --color-primary: #b23a1f;
+    --color-primary-container: #b23a1f;
+    --color-on-primary-container: #ffffff;
     --color-secondary: #9a3412;
     --color-secondary-container: #ea580c;
 
     color-scheme: light;
-    background-color: #fbe8d6;
-    background-image:
-        radial-gradient(95% 55% at 0% 0%, rgba(251, 146, 60, 0.50) 0%, rgba(251, 146, 60, 0) 62%),
-        radial-gradient(100% 70% at 100% 100%, rgba(244, 114, 182, 0.45) 0%, rgba(244, 114, 182, 0) 66%),
-        linear-gradient(160deg, #ffe4cc 0%, #fdf3ea 45%, #ffe1e8 100%);
+    background-color: #fffaf5;
+    border-right-color: #ecd0b5;
 }
 
 html.theme-light.theme-mint {
@@ -414,216 +401,100 @@ html.theme-light.theme-mint .sidebar {
     --color-outline: #537a6b;
     --color-outline-variant: #b5d8c8;
     --color-primary: #047857;
-    --color-primary-container: #10b981;
+    --color-primary-container: #047857;
+    --color-on-primary-container: #ffffff;
     --color-secondary: #0f766e;
     --color-secondary-container: #14b8a6;
 
     color-scheme: light;
-    background-color: #e2f8ee;
-    background-image:
-        radial-gradient(95% 55% at 0% 0%, rgba(45, 212, 191, 0.45) 0%, rgba(45, 212, 191, 0) 62%),
-        radial-gradient(100% 70% at 100% 100%, rgba(163, 230, 53, 0.35) 0%, rgba(163, 230, 53, 0) 66%),
-        linear-gradient(160deg, #d6f5e8 0%, #eefbf4 45%, #e9fbe0 100%);
+    background-color: #f7fffb;
+    border-right-color: #c3e4d4;
 }
 
 /* --------------------------------------------------------------------------
-   2d. DARK THEME — Liquid glass netral (graphite)
-   --------------------------------------------------------------------------
-   Saat tema gelap dipilih, sidebar, nav-link, dan tombol tidak lagi memakai
-   kaca putih dengan sapuan cyan/oranye. Semua diganti kaca graphite netral
-   agar menyatu dengan permukaan navy gelap.
+   2d. DARK THEME
    -------------------------------------------------------------------------- */
 html.theme-dark .sidebar {
     background-color: #111427;
-    background-image:
-        radial-gradient(95% 55% at 0% 0%, rgba(148, 163, 184, 0.16) 0%, rgba(148, 163, 184, 0) 62%),
-        radial-gradient(100% 70% at 100% 100%, rgba(100, 116, 139, 0.18) 0%, rgba(100, 116, 139, 0) 66%),
-        linear-gradient(160deg, #171b34 0%, #111427 50%, #0c0f22 100%);
-    border-right-color: rgba(148, 163, 184, 0.16);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.05),
-        inset -1px 0 0 rgba(148, 163, 184, 0.08),
-        0 10px 40px rgba(0, 0, 0, 0.45);
+    border-right-color: rgba(148, 163, 184, 0.2);
 }
 
 html.theme-dark .sidebar.is-open {
-    box-shadow:
-        0 0 48px rgba(0, 0, 0, 0.55),
-        0 0 80px rgba(148, 163, 184, 0.12);
-}
-
-html.theme-dark .sidebar__brand img {
-    filter: drop-shadow(0 2px 8px rgba(148, 163, 184, 0.28));
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.55);
 }
 
 html.theme-dark .sidebar__section-label {
-    color: rgba(203, 213, 225, 0.55);
+    color: rgba(203, 213, 225, 0.65);
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
 }
 
 html.theme-dark .sidebar__node {
     background-color: rgba(148, 163, 184, 0.06);
-    border-color: rgba(148, 163, 184, 0.20);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.06),
-        0 4px 14px rgba(0, 0, 0, 0.35);
-    -webkit-backdrop-filter: blur(8px) saturate(120%);
-    backdrop-filter: blur(8px) saturate(120%);
+    border-color: rgba(148, 163, 184, 0.22);
 }
 
 html.theme-dark .nav-link,
 html.theme-dark .sidebar .btn {
-    border-color: rgba(148, 163, 184, 0.18);
-    background-color: rgba(148, 163, 184, 0.07);
-    background-image: linear-gradient(180deg,
-        rgba(255, 255, 255, 0.09) 0%,
-        rgba(255, 255, 255, 0.02) 55%,
-        rgba(255, 255, 255, 0.05) 100%);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.12),
-        inset 0 -1px 0 rgba(148, 163, 184, 0.10),
-        0 3px 10px rgba(0, 0, 0, 0.35);
+    border-color: transparent;
+    background-color: transparent;
     color: #cbd5e1;
-}
-
-html.theme-dark .nav-link::before,
-html.theme-dark .sidebar .btn::before {
-    background-image: linear-gradient(180deg, #94a3b8 0%, #64748b 100%);
-}
-
-html.theme-dark .nav-link::after,
-html.theme-dark .sidebar .btn::after {
-    background-image: linear-gradient(180deg, #64748b 0%, #475569 100%);
 }
 
 html.theme-dark .nav-link:hover,
 html.theme-dark .sidebar .btn:hover {
     color: #ffffff;
-    border-color: rgba(203, 213, 225, 0.45);
-    box-shadow:
-        0 8px 22px rgba(0, 0, 0, 0.45),
-        0 0 0 1px rgba(255, 255, 255, 0.06);
-}
-
-html.theme-dark .nav-link:hover .material-symbols-outlined,
-html.theme-dark .sidebar .btn:hover .material-symbols-outlined {
-    color: #ffffff;
+    background-color: rgba(148, 163, 184, 0.12);
+    border-color: rgba(203, 213, 225, 0.24);
 }
 
 html.theme-dark .nav-link--active {
     color: #f8fafc;
     background-color: rgba(148, 163, 184, 0.18);
-    background-image: linear-gradient(120deg,
-        rgba(148, 163, 184, 0.24) 0%,
-        rgba(255, 255, 255, 0.07) 55%,
-        rgba(255, 255, 255, 0.02) 100%);
-    border-color: rgba(203, 213, 225, 0.35);
-    box-shadow:
-        inset 3px 0 0 #cbd5e1,
-        inset 0 1px 0 rgba(255, 255, 255, 0.12),
-        0 6px 18px rgba(0, 0, 0, 0.35);
-}
-
-html.theme-dark .nav-link--active:hover {
-    border-color: rgba(203, 213, 225, 0.55);
-    box-shadow:
-        inset 3px 0 0 #e2e8f0,
-        0 8px 24px rgba(0, 0, 0, 0.50);
+    border-color: rgba(203, 213, 225, 0.3);
+    box-shadow: inset 3px 0 0 #7bd0ff;
 }
 
 html.theme-dark .nav-link--active .material-symbols-outlined {
-    color: #e2e8f0;
+    color: #7bd0ff;
 }
 
 /* --------------------------------------------------------------------------
-   SIDEBAR GLOSSY — BIRU MUDA & ORANYE
-   --------------------------------------------------------------------------
-   Sidebar memakai gradasi glossy biru muda dengan aksen oranye. Token teks
-   disetel gelap agar tetap terbaca di atas permukaan terang.
+   SIDEBAR BERSIH — LIGHT MODERN CLEAN
    -------------------------------------------------------------------------- */
 html.theme-light .sidebar {
-    --color-surface-container-lowest: #d7eef6;
-    --color-surface-container-low: #e4f5fa;
-    --color-surface-container: #eef9fc;
-    --color-surface-container-high: #d5ecf4;
-    --color-surface-container-highest: #c2e3ee;
-
-    --color-on-surface: #062a3a;
-    --color-on-surface-variant: #1f4658;
-    --color-outline: #3f6373;
-    --color-outline-variant: #9cc4cf;
-
-    --color-primary: #0891b2;
-    --color-primary-container: #06b6d4;
-    --color-on-primary-container: #002b33;
-    --color-secondary: #0e7490;
-    --color-secondary-container: #00a6e0;
-    --color-tertiary: #9a5b2a;
-
-    color-scheme: light;
-    background-color: #e6f6fb;
-    background-image:
-        radial-gradient(95% 55% at 0% 0%, rgba(56, 189, 248, 0.55) 0%, rgba(56, 189, 248, 0) 62%),
-        radial-gradient(100% 70% at 100% 100%, rgba(255, 138, 76, 0.60) 0%, rgba(255, 138, 76, 0) 66%),
-        radial-gradient(70% 45% at 88% 12%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 60%),
-        linear-gradient(160deg, #c9f0fb 0%, #eef9fc 45%, #ffe6d6 100%);
-    border-color: rgba(255, 255, 255, 0.65);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.90),
-        inset 1px 0 0 rgba(255, 255, 255, 0.50),
-        inset -1px 0 0 rgba(6, 182, 212, 0.18),
-        0 10px 40px rgba(6, 182, 212, 0.18);
+    background-color: var(--color-surface-container-low);
+    border-right-color: var(--color-surface-container-highest);
 }
 
 html.theme-light .sidebar.is-open {
-    box-shadow:
-        0 0 48px rgba(255, 138, 76, 0.24),
-        0 0 80px rgba(6, 182, 212, 0.28);
-}
-
-/* Logo diberi glow lembut supaya menyatu dengan sidebar glossy. */
-html.theme-light .sidebar__brand img {
-    filter: drop-shadow(0 2px 8px rgba(8, 145, 178, 0.35));
+    box-shadow: 0 24px 48px -12px rgba(11, 18, 48, 0.28);
 }
 
 html.theme-light .sidebar__section-label {
-    color: #3f6373;
+    color: var(--color-outline);
 }
 
-/* Efek liquid glass + panel skew nav-link & tombol sidebar didefinisikan di
-   layer components (.nav-link / .sidebar .btn). */
-
 html.theme-light .nav-link--active .material-symbols-outlined {
-    color: #0891b2;
+    color: var(--color-primary);
 }
 
 html.theme-light .sidebar__node {
-    background-color: rgba(255, 255, 255, 0.45);
-    border-color: rgba(255, 255, 255, 0.65);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.85),
-        0 4px 14px rgba(6, 182, 212, 0.12);
-    -webkit-backdrop-filter: blur(8px) saturate(140%);
-    backdrop-filter: blur(8px) saturate(140%);
+    background-color: var(--color-surface);
+    border-color: var(--color-surface-container-highest);
 }
 
-/* Area konten diberi ambience biru muda + oranye agar senada dengan sidebar. */
+/* Area konten polos dan bersih selaras home.css */
 html.theme-light .page {
     background-color: var(--color-surface);
-    background-image:
-        radial-gradient(55% 40% at 0% 0%, rgba(56, 189, 248, 0.14) 0%, rgba(56, 189, 248, 0) 60%),
-        radial-gradient(55% 45% at 100% 100%, rgba(255, 138, 76, 0.14) 0%, rgba(255, 138, 76, 0) 65%);
-    background-attachment: fixed;
 }
 
-/* Topbar dibuat kaca transparan supaya menyambung dengan sidebar glossy. */
+/* Topbar: satu-satunya elemen kaca lembut untuk menandai header tetap */
 html.theme-light .topbar {
-    background-color: rgba(255, 255, 255, 0.72);
-    border-bottom-color: rgba(6, 182, 212, 0.18);
-    box-shadow: 0 6px 20px rgba(6, 182, 212, 0.08);
-    -webkit-backdrop-filter: blur(14px) saturate(160%);
-    backdrop-filter: blur(14px) saturate(160%);
+    background-color: rgba(255, 255, 255, 0.88);
+    border-bottom-color: var(--color-surface-container-highest);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
 }
 
 /* Panah select dibuat lebih pekat agar terbaca di background putih. */
@@ -631,10 +502,10 @@ html.theme-light select.input {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2354717a'%3E%3Cpath d='M5.5 7.5 10 12l4.5-4.5'/%3E%3C/svg%3E");
 }
 
-/* Tombol utama cyan: hover digelapkan, teks putih tetap kontras. */
+/* Tombol utama cyan pekat: hover digelapkan ke #005463, teks putih 8.58:1. */
 html.theme-light .btn--primary:hover,
 html.theme-light .btn--accent:hover {
-    background-color: #006b7d;
+    background-color: #005463;
     color: #ffffff;
 }
 
@@ -740,12 +611,24 @@ html.theme-light .sidebar__tagline {
         @apply select-none align-middle;
     }
 
-    ::-webkit-scrollbar {
-        @apply hidden;
+    a[href],
+    button:not(:disabled),
+    summary,
+    select:not(:disabled),
+    input[type='checkbox']:not(:disabled),
+    input[type='radio']:not(:disabled),
+    label[for] {
+        cursor: pointer;
+    }
+
+    :disabled,
+    [aria-disabled='true'] {
+        cursor: not-allowed;
     }
 
     :focus-visible {
-        @apply outline-2 outline-offset-2 outline-secondary;
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
     }
 }
 
@@ -786,99 +669,32 @@ html.theme-light .sidebar__tagline {
         @apply flex flex-col gap-1 px-space-sm;
     }
 
-    /* Liquid glass + panel skew: dasar kaca tembus pandang dengan dua panel
-       miring (cyan & oranye) yang menyapu masuk saat hover, mengikuti palet
-       QARVEXA. */
+    /* Navigasi sidebar bersih & fungsional (tanpa liquid-glass/skew berlebihan) */
     .nav-link {
-        @apply relative flex items-center gap-space-sm overflow-hidden rounded-md px-space-md py-2
-               text-label-md text-label-md text-on-surface-variant;
-        z-index: 1;
-        transition: all 0.5s ease-in;
-        border: 1px solid rgba(255, 255, 255, 0.60);
-        background-color: rgba(255, 255, 255, 0.35);
-        background-image: linear-gradient(180deg,
-            rgba(255, 255, 255, 0.55) 0%,
-            rgba(255, 255, 255, 0.12) 55%,
-            rgba(255, 255, 255, 0.30) 100%);
-        box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.85),
-            inset 0 -1px 0 rgba(6, 182, 212, 0.12),
-            0 3px 10px rgba(6, 182, 212, 0.14);
-        -webkit-backdrop-filter: blur(14px) saturate(160%);
-        backdrop-filter: blur(14px) saturate(160%);
-    }
-
-    .nav-link::before,
-    .nav-link::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        width: 0;
-        height: 100%;
-        transform: skew(15deg);
-        transition: all 0.5s;
-        z-index: -1;
-    }
-
-    .nav-link::before {
-        left: -10px;
-        background-image: linear-gradient(180deg, #06b6d4 0%, #00a6e0 100%);
-    }
-
-    .nav-link::after {
-        right: -10px;
-        background-image: linear-gradient(180deg, #ff7a36 0%, #ff6b2c 100%);
-    }
-
-    .nav-link:hover::before,
-    .nav-link:hover::after {
-        width: 58%;
+        @apply relative flex min-h-[44px] items-center gap-space-sm rounded-xl border border-transparent
+               px-space-md py-2 text-label-md text-label-md text-on-surface-variant transition-colors duration-150;
     }
 
     .nav-link:hover {
-        @apply text-white;
-        border-color: rgba(34, 211, 238, 0.55);
-        box-shadow:
-            0 8px 22px rgba(6, 182, 212, 0.28),
-            0 0 0 1px rgba(255, 255, 255, 0.08);
+        @apply bg-surface-container text-on-surface;
     }
 
-    .nav-link:hover .material-symbols-outlined {
-        @apply text-white;
-    }
-
-    /* Konten tetap di atas lapisan kilau kaca. */
-    .nav-link > *,
-    .sidebar .btn > * {
-        position: relative;
-        z-index: 1;
-    }
-
-/* Aktif ditandai garis accent tipis + kaca bernuansa cyan, bukan blok warna
-       besar. #191c3f lama hanya 1.04:1 vs sidebar jadi tak terbaca. */
     .nav-link--active {
-        color: #062a3a;
-        background-color: rgba(6, 182, 212, 0.16);
-        background-image: linear-gradient(120deg,
-            rgba(6, 182, 212, 0.22) 0%,
-            rgba(255, 255, 255, 0.45) 45%,
-            rgba(255, 255, 255, 0.25) 100%);
-        border-color: rgba(8, 145, 178, 0.45);
-        box-shadow:
-            inset 3px 0 0 #0891b2,
-            inset 0 1px 0 rgba(255, 255, 255, 0.85),
-            0 6px 18px rgba(6, 182, 212, 0.20);
+        @apply border-surface-container-highest bg-surface-container font-semibold text-primary;
+        box-shadow: inset 3px 0 0 var(--color-primary);
     }
 
     .nav-link--active:hover {
-        border-color: rgba(8, 145, 178, 0.60);
-        box-shadow:
-            inset 3px 0 0 #0891b2,
-            0 8px 24px rgba(6, 182, 212, 0.32);
+        @apply bg-surface-container text-primary;
     }
 
     .nav-link--active .material-symbols-outlined {
-        @apply text-primary-container;
+        @apply text-primary;
+    }
+
+    .nav-link--disabled {
+        @apply flex min-h-[44px] cursor-not-allowed items-center justify-between gap-space-sm rounded-xl
+               px-space-md py-2 text-label-md text-label-md text-outline opacity-75;
     }
 
     .sidebar__node {
@@ -1321,17 +1137,17 @@ html.theme-light .sidebar__tagline {
     }
 
     .input {
-        @apply w-full rounded-md border border-surface-container-highest/70 bg-surface-container-lowest
-               px-space-sm py-2 text-body-md text-body-md text-on-surface
-               transition-colors placeholder:text-outline/60;
+        @apply min-h-[42px] w-full rounded-xl border border-outline-variant bg-surface-container-lowest
+               px-3 py-2 text-body-md text-body-md text-on-surface
+               transition-colors placeholder:text-outline/75;
     }
 
     .input:hover {
-        @apply border-surface-container-highest;
+        @apply border-primary;
     }
 
     .input:focus {
-        @apply border-secondary/60 outline-none;
+        @apply border-primary ring-2 ring-secondary-container/25 outline-none;
     }
 
     .input[aria-invalid='true'] {
@@ -1375,8 +1191,8 @@ html.theme-light .sidebar__tagline {
     /* ============================ BUTTON ============================ */
 
     .btn {
-        @apply inline-flex items-center justify-center gap-space-xs rounded-full border
-               border-transparent px-space-md py-1.5 text-label-md text-label-md transition-colors;
+        @apply inline-flex min-h-[40px] items-center justify-center gap-space-xs rounded-full border
+               border-transparent px-space-md py-2 text-label-md text-label-md font-semibold transition-colors;
     }
 
     .btn--grow {
@@ -1384,7 +1200,7 @@ html.theme-light .sidebar__tagline {
     }
 
     .btn--lg {
-        @apply px-space-lg py-2;
+        @apply min-h-[44px] px-space-lg py-2.5;
     }
 
     .btn--block {
@@ -1447,59 +1263,10 @@ html.theme-light .sidebar__tagline {
         @apply text-on-surface underline underline-offset-4;
     }
 
-    /* Liquid glass + panel skew khusus tombol di dalam sidebar (mis. Keluar). */
+    /* Tombol sidebar bersih konsisten dengan desain utama */
     .sidebar .btn {
-        @apply relative overflow-hidden rounded-full;
-        z-index: 1;
-        transition: all 0.5s ease-in;
-        border: 1px solid rgba(255, 255, 255, 0.60);
-        background-color: rgba(255, 255, 255, 0.35);
-        background-image: linear-gradient(180deg,
-            rgba(255, 255, 255, 0.55) 0%,
-            rgba(255, 255, 255, 0.12) 55%,
-            rgba(255, 255, 255, 0.30) 100%);
-        box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.85),
-            inset 0 -1px 0 rgba(6, 182, 212, 0.12),
-            0 3px 10px rgba(6, 182, 212, 0.14);
-        -webkit-backdrop-filter: blur(14px) saturate(160%);
-        backdrop-filter: blur(14px) saturate(160%);
-        color: var(--color-on-surface);
-    }
-
-    .sidebar .btn::before,
-    .sidebar .btn::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        width: 0;
-        height: 100%;
-        transform: skew(15deg);
-        transition: all 0.5s;
-        z-index: -1;
-    }
-
-    .sidebar .btn::before {
-        left: -10px;
-        background-image: linear-gradient(180deg, #06b6d4 0%, #00a6e0 100%);
-    }
-
-    .sidebar .btn::after {
-        right: -10px;
-        background-image: linear-gradient(180deg, #ff7a36 0%, #ff6b2c 100%);
-    }
-
-    .sidebar .btn:hover::before,
-    .sidebar .btn:hover::after {
-        width: 58%;
-    }
-
-    .sidebar .btn:hover {
-        border-color: rgba(34, 211, 238, 0.55);
-        color: #ffffff;
-        box-shadow:
-            0 8px 22px rgba(6, 182, 212, 0.28),
-            0 0 0 1px rgba(255, 255, 255, 0.08);
+        @apply min-h-[44px] rounded-xl border border-surface-container-highest bg-surface
+               text-on-surface hover:border-primary/40 hover:bg-surface-container;
     }
 
     /* ============================ SHIFT CHIP ============================ */
@@ -1520,5 +1287,14 @@ html.theme-light .sidebar__tagline {
 /* --------------------------------------------------------------------------
    5. UTILITY
    -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
 @layer utilities {}
 

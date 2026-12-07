@@ -15,9 +15,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-{{-- Inter untuk UI & angka (tabular), Manrope untuk judul & angka besar --}}
+{{-- Selaras dengan halaman publik: Manrope (judul), Inter (UI), JetBrains Mono (kode/timer) --}}
 <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Manrope:wght@500..800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap">
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap">
 
 @vite(['resources/css/admin-dashboard.css', 'resources/js/admin-dashboard.js'])
 

@@ -9,36 +9,12 @@
 --}}
 
 @php
-    /* Gambar mascot 3D pada kartu kiri. */
-    $mascot = 'https://lh3.googleusercontent.com/aida-public/AB6AXuCOJipFhcyZIXJ9sIGB4CG1zeaV9us3AqqDubFUhlKhiL6YWBkSdTpwtdNtCBS0lVrFM322ZlGLcvmzEdFtEk9bbcVdDll7LvKqQVeW0u7X2BhIwaZM4U5Hw8Q3lRCHGEnUpu-AeOM1H7GfszLu-XXts9RfezMJ7_w24A-XR1RIjzE-Iffye2Zg7dcYehAPZcLyAyHNW-pMyKByGb756REe2ZSY2P-QQM-vkXCFihqi6DLn2ir8of4';
-
-    /* Level clearance akun yang boleh masuk ke halaman ini. */
-    $clearance = [
-        'label' => __('Super Admin • Root Terminal'),
-        'note' => __('Akun tunggal Berlisensi • 1 Operator'),
-        'level' => __('Lv. 05'),
-    ];
-
     /* Penugasan arena / lokasi terminal. */
     $branches = [
-        'senopati-main' => __('Cabang Senopati • Main Arena Lounge (Floor 1-2)'),
-        'kemang-esports' => __('Cabang Kemang • VIP Esports & Racing Rigs'),
-        'gading-serpong' => __('Cabang Gading Serpong • Mega Arena Dome'),
-        'bandung-dago' => __('Cabang Bandung Dago • Co-Play Studios'),
-    ];
-
-    /* Ringkasan telemetry di kolom kiri. */
-    $telemetry = [
-        ['value' => '99.98%', 'label' => __('Uptime Grid'), 'tone' => 'text-primary'],
-        ['value' => '12 ms', 'label' => __('Arena Latency'), 'tone' => 'text-secondary'],
-        ['value' => 'PS5 Pro', 'label' => __('Firmware Sync'), 'tone' => 'text-on-surface'],
-    ];
-
-    /* Strip perangkat keras aktif di bawah kartu. */
-    $peripherals = [
-        ['icon' => 'power', 'tone' => 'text-secondary', 'label' => __('Smart PDU'), 'value' => __('Normal')],
-        ['icon' => 'print', 'tone' => 'text-secondary', 'label' => __('Thermal Receipt'), 'value' => __('Ready')],
-        ['icon' => 'router', 'tone' => 'text-primary', 'label' => __('VLAN Segment'), 'value' => '192.168.10.x'],
+        'senopati-main' => __('Cabang Senopati (Main Arena Lounge)'),
+        'kemang-esports' => __('Cabang Kemang (VIP Esports & Racing)'),
+        'gading-serpong' => __('Cabang Gading Serpong'),
+        'bandung-dago' => __('Cabang Bandung Dago'),
     ];
 
     /* Akun hasil DatabaseSeeder untuk pengujian cepat di lingkungan lokal. */
@@ -62,326 +38,257 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap">
 
     @vite(['resources/css/admin-login.css', 'resources/js/admin-login.js'])
 </head>
 
 <body>
-<main class="relative flex min-h-screen flex-col gap-space-md px-gutter-sm py-space-lg md:px-margin-desktop md:py-space-2xl">
+<div class="auth-shell">
 
-    {{-- Lapisan latar: cincin orbit konstelasi --}}
-    <div class="orbital-rings">
-        <svg class="h-full w-full text-secondary/30" fill="none" viewBox="0 0 720 720" aria-hidden="true">
-            <circle cx="360" cy="360" r="320" stroke="currentColor" stroke-width="1" stroke-dasharray="6 8" opacity="0.6"></circle>
-            <circle cx="360" cy="360" r="230" stroke="currentColor" stroke-width="1.5" opacity="0.4"></circle>
-            <circle cx="360" cy="360" r="140" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" opacity="0.8"></circle>
-            <path d="M360 80 L363 95 L378 98 L363 101 L360 116 L357 101 L342 98 L357 95 Z" fill="#ffb59a" opacity="0.8"></path>
-            <path d="M600 240 L602 250 L612 252 L602 254 L600 264 L598 254 L588 252 L598 250 Z" fill="#7bd0ff" opacity="0.9"></path>
-            <path d="M120 460 L122 470 L132 472 L122 474 L120 484 L118 474 L108 472 L118 470 Z" fill="#7bd0ff" opacity="0.7"></path>
-            <path d="M520 540 L522 552 L534 554 L522 556 L520 568 L518 556 L506 554 L518 552 Z" fill="#ff6b2c" opacity="0.75"></path>
-        </svg>
-    </div>
-
-    {{-- Kartu utama --}}
-    <div class="auth-card">
-        <div class="grid grid-cols-1 items-stretch lg:grid-cols-12">
-
-            {{-- ===================== KOLOM KIRI: IDENTITAS ARENA ===================== --}}
-            <div class="auth-card__brand">
-                <div class="glow-blob -left-16 -top-16 h-64 w-64 bg-primary-container/20"></div>
-                <div class="glow-blob bottom-0 right-0 h-72 w-72 bg-secondary-container/15"></div>
-
-                <div class="relative z-10 space-y-space-md">
-                    <div class="status-pill">
-                        <span class="h-2 w-2 animate-ping rounded-full bg-secondary"></span>
-                        <span>{{ __('Gateway Online • Node #09') }}</span>
-                    </div>
-
-                    <div>
-                        <h2 class="font-headline-md text-headline-md font-extrabold tracking-tight text-on-surface">
-                            QARVEXA Arena Hub
-                        </h2>
-                        <p class="mt-space-xs font-body-md text-body-md text-on-surface-variant">
-                            {{ __('Portal otentikasi sentral staff & administrator operasional PlayStation 5 & Simulator Rig rental network.') }}
-                        </p>
-                    </div>
-                </div>
-
-                {{-- Panggung mascot --}}
-                <div class="relative my-space-lg flex flex-col items-center justify-center">
-                    <div class="relative flex h-56 w-56 items-center justify-center md:h-64 md:w-64">
-                        <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-surface-container-highest/60 via-secondary-container/20 to-primary-container/30 blur-md"></div>
-                        <div class="absolute inset-2 rounded-full bg-surface-container-low/80 backdrop-blur-md"></div>
-                        <div class="animate-orbit absolute inset-4 rounded-full border-2 border-dashed border-secondary/20"></div>
-
-                        <div class="relative z-10 h-44 w-44 overflow-hidden rounded-full shadow-[0_12px_32px_rgba(0,0,0,0.45)] md:h-52 md:w-52">
-                            <img class="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                                src="{{ $mascot }}"
-                                alt="{{ __('Mascot robot kucing futuristik bergaya vinil 3D dengan headset VR neon') }}"
-                                width="208"
-                                height="208">
-                        </div>
-                    </div>
-
-                    <div class="absolute -bottom-2 z-20 flex items-center gap-space-xs rounded-full bg-surface-container-highest/90 px-space-md py-1.5 shadow-lg backdrop-blur-md">
-                        <span class="material-symbols-outlined text-primary-container text-[18px]"
-                            style="font-variation-settings: 'FILL' 1;">sports_esports</span>
-                        <span class="font-label-md text-label-md font-bold text-on-surface">{{ __('42/48 Unit Aktif') }}</span>
-                        <span class="rounded-full bg-surface-container px-1.5 py-0.5 font-label-tag text-label-tag uppercase text-secondary">
-                            {{ __('Senopati') }}
-                        </span>
-                    </div>
-                </div>
-
-                {{-- Ringkasan telemetry --}}
-                <div class="relative z-10 grid grid-cols-3 gap-space-sm pt-space-md">
-                    @foreach ($telemetry as $stat)
-                        <div class="telemetry-tile">
-                            <div class="font-headline-sm text-headline-sm font-bold {{ $stat['tone'] }}">
-                                {{ $stat['value'] }}
-                            </div>
-                            <div class="mt-0.5 font-label-tag text-label-tag uppercase text-on-surface-variant">
-                                {{ $stat['label'] }}
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
+    {{-- Header ringkas selaras navbar publik --}}
+    <header class="flex flex-wrap items-center justify-between gap-4 pb-6">
+        <a href="{{ route('home') }}" class="flex items-center gap-3 group">
+            <div class="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-surface-border bg-surface-raised p-1">
+                <img src="{{ asset('images/QARVEXA-logo.png') }}"
+                    alt="{{ __('Logo QARVEXA') }}"
+                    width="40"
+                    height="40"
+                    class="h-full w-full rounded-lg object-contain">
             </div>
+            <div class="flex flex-col">
+                <span class="font-headline text-base font-extrabold tracking-tight text-on-surface uppercase leading-none">
+                    QARVEXA
+                </span>
+                <span class="mt-1 font-mono text-[10px] tracking-[0.14em] text-accent-cyan uppercase">
+                    Arena Hub
+                </span>
+            </div>
+        </a>
 
-            {{-- ===================== KOLOM KANAN: FORM LOGIN ===================== --}}
-            <div class="auth-card__form">
-                <div>
-                    {{-- Kepala terminal --}}
-                    <div class="flex flex-col justify-between gap-space-md pb-space-lg sm:flex-row sm:items-center">
-                        <div>
-                            <span class="font-label-tag text-label-tag font-extrabold uppercase tracking-wider text-secondary">
-                                {{ __('Access Authorization') }}
-                            </span>
-                            <h1 class="mt-0.5 font-headline-md text-headline-md font-extrabold text-on-surface">
-                                {{ __('Masuk Terminal Ops') }}
-                            </h1>
-                        </div>
+        <nav class="flex items-center gap-2" aria-label="{{ __('Tautan halaman publik') }}">
+            <a href="{{ route('home') }}"
+                class="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-surface-border bg-surface-raised px-4 py-2 text-xs font-semibold text-on-surface transition-colors hover:border-accent-cyan hover:bg-surface-card-subtle/60">
+                <span class="material-symbols-outlined text-[16px] text-accent-cyan" aria-hidden="true">arrow_back</span>
+                <span>{{ __('Beranda Publik') }}</span>
+            </a>
+            <a href="{{ route('reservasi') }}"
+                class="hidden min-h-[44px] items-center gap-1.5 rounded-full border border-surface-border bg-surface-raised px-4 py-2 text-xs font-semibold text-on-surface-muted transition-colors hover:border-accent-cyan hover:text-on-surface sm:inline-flex">
+                <span>{{ __('Reservasi') }}</span>
+            </a>
+        </nav>
+    </header>
 
-                        <div class="flex items-center gap-space-xs self-start rounded-full bg-surface-container-high px-space-md py-1.5 font-label-md text-label-md text-on-surface-variant sm:self-auto">
-                            <span class="material-symbols-outlined text-primary text-[16px]">schedule</span>
-                            <span>{{ __('Shift Aktif:') }} <strong class="text-on-surface">{{ __('Malam (18:00 - 02:00)') }}</strong></span>
-                        </div>
-                    </div>
+    {{-- Kartu utama otentikasi --}}
+    <main class="flex flex-1 items-center py-2">
+        <div class="auth-card">
+            <div class="grid grid-cols-1 items-stretch lg:grid-cols-12">
 
-                    {{-- Level clearance: hanya ada satu akun super admin --}}
-                    <div class="mb-space-lg space-y-space-xs">
-                        <span class="block font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">
-                            {{ __('Level Clearance') }}
+                {{-- ===================== KOLOM KIRI: KONTEKS PORTAL ===================== --}}
+                <section class="auth-card__brand" aria-label="{{ __('Informasi Portal Operator') }}">
+                    <div class="space-y-4">
+                        <span class="font-mono text-[11px] font-semibold tracking-[0.14em] text-accent-cyan uppercase">
+                            {{ __('Portal Operator') }}
                         </span>
 
-                        <div class="clearance-card">
-                            <span class="material-symbols-outlined text-secondary text-[20px]">shield_lock</span>
+                        <h2 class="font-headline text-2xl font-extrabold tracking-tight text-on-surface sm:text-[28px] sm:leading-tight">
+                            {{ __('QARVEXA Arena Hub') }}
+                        </h2>
 
-                            <div class="min-w-0 flex-1">
-                                <div class="truncate font-label-lg text-label-lg text-on-surface">
-                                    {{ $clearance['label'] }}
-                                </div>
-                                <div class="font-label-tag text-label-tag uppercase tracking-wider text-on-surface-variant">
-                                    {{ $clearance['note'] }}
-                                </div>
-                            </div>
-
-                            <span class="clearance-level">{{ $clearance['level'] }}</span>
-                        </div>
-
-                        <p class="font-label-tag text-label-tag uppercase tracking-wider text-on-surface-variant">
-                            {{ __('Formulir ini hanya untuk super admin QARVEXA') }}
+                        <p class="text-sm leading-relaxed text-on-surface-muted">
+                            {{ __('Masuk untuk mengelola ketersediaan unit PlayStation, jadwal operasional cabang, tarif sewa, serta rekap transaksi harian.') }}
                         </p>
                     </div>
 
-                    {{-- Formulir --}}
-                    <form class="space-y-space-md" id="adminLoginForm" action="{{ route('admin.login') }}" method="POST"
-                        data-verifying-label="{{ __('Memverifikasi akses ke Node Arena...') }}">
-                        @csrf
-
-                        {{-- Role & lokasi ikut terkirim sebagai konteks tampilan. --}}
-                        <input type="hidden" name="role" value="super-admin">
-
-                        @if ($errors->any())
-                            <div class="alert-error" role="alert">
-                                <span class="material-symbols-outlined text-[18px]">error</span>
-                                <p class="font-body-sm text-body-sm">{{ $errors->first() }}</p>
+                    <div class="my-8 space-y-3 border-y border-surface-border py-6">
+                        <div class="flex items-start gap-3">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-surface-border bg-surface-raised text-accent-cyan">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sports_esports</span>
+                            </span>
+                            <div>
+                                <div class="text-xs font-semibold text-on-surface">{{ __('Kelola Stasiun & Jam Buka') }}</div>
+                                <div class="text-xs text-on-surface-subtle">{{ __('Atur status ready, maintenance, dan jadwal mingguan') }}</div>
                             </div>
-                        @endif
+                        </div>
 
-                        {{-- Email operator --}}
-                        <div class="field">
-                            <div class="flex items-center justify-between">
+                        <div class="flex items-start gap-3">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-surface-border bg-surface-raised text-accent-cyan">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+                            </span>
+                            <div>
+                                <div class="text-xs font-semibold text-on-surface">{{ __('Billing & Paket Rental') }}</div>
+                                <div class="text-xs text-on-surface-subtle">{{ __('Kelola tarif per jam dan paket durasi tiap konsol') }}</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-surface-border bg-surface-raised text-accent-cyan">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">query_stats</span>
+                            </span>
+                            <div>
+                                <div class="text-xs font-semibold text-on-surface">{{ __('Laporan & Rekap Kas') }}</div>
+                                <div class="text-xs text-on-surface-subtle">{{ __('Pantau pendapatan harian dan performa unit') }}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3 text-xs text-on-surface-subtle">
+                        <span>{{ __('Akses khusus administrator arena') }}</span>
+                        <span class="font-mono font-medium text-on-surface">{{ __('Shift Aktif: Harian') }}</span>
+                    </div>
+                </section>
+
+                {{-- ===================== KOLOM KANAN: FORM LOGIN ===================== --}}
+                <section class="auth-card__form" aria-label="{{ __('Formulir Masuk Admin') }}">
+                    <div>
+                        <div class="mb-6">
+                            <h1 class="font-headline text-2xl font-extrabold tracking-tight text-on-surface sm:text-[28px]">
+                                {{ __('Masuk ke Dashboard Admin') }}
+                            </h1>
+                            <p class="mt-1.5 text-sm text-on-surface-muted">
+                                {{ __('Gunakan email dan kata sandi operator terdaftar untuk membuka konsol.') }}
+                            </p>
+                        </div>
+
+                        <form class="space-y-5" id="adminLoginForm" action="{{ route('admin.login') }}" method="POST"
+                            data-verifying-label="{{ __('Memverifikasi akses...') }}">
+                            @csrf
+
+                            <input type="hidden" name="role" value="super-admin">
+
+                            @if ($errors->any())
+                                <div class="alert-error" role="alert">
+                                    <span class="material-symbols-outlined shrink-0 text-[18px]" aria-hidden="true">error</span>
+                                    <p class="font-medium">{{ $errors->first() }}</p>
+                                </div>
+                            @endif
+
+                            {{-- Email operator --}}
+                            <div class="field">
                                 <label class="field__label" for="operatorId">
-                                    <span class="material-symbols-outlined text-secondary text-[16px]">badge</span>
-                                    {{ __('Email Operator') }}
+                                    <span>{{ __('Email Operator') }}</span>
                                 </label>
-                                <span class="field__hint">{{ __('Wajib') }}</span>
+
+                                <div class="relative">
+                                    <input class="field__input"
+                                        id="operatorId"
+                                        name="email"
+                                        type="email"
+                                        value="{{ old('email') }}"
+                                        placeholder="email@example.com"
+                                        autocomplete="username"
+                                        autofocus
+                                        required
+                                        @error('email') aria-invalid="true" @enderror>
+                                    <div class="field__icon" aria-hidden="true">
+                                        <span class="material-symbols-outlined text-[19px]">alternate_email</span>
+                                    </div>
+                                </div>
+
+                                @error('email')
+                                    <p class="field__error">{{ $message }}</p>
+                                @enderror
                             </div>
 
-                            <div class="relative">
-                                <input class="field__input"
-                                    id="operatorId"
-                                    name="email"
-                                    type="email"
-                                    value="{{ old('email') }}"
-                                    placeholder="nama.operator@QARVEXA.id"
-                                    autocomplete="username"
-                                    autofocus
-                                    required
-                                    @error('email') aria-invalid="true" @enderror>
-                                <div class="field__icon">
-                                    <span class="material-symbols-outlined text-[20px]">alternate_email</span>
+                            {{-- Password --}}
+                            <div class="field">
+                                <label class="field__label" for="accessKey">
+                                    <span>{{ __('Kata Sandi') }}</span>
+                                </label>
+
+                                <div class="relative">
+                                    <input class="field__input"
+                                        id="accessKey"
+                                        name="password"
+                                        type="password"
+                                        placeholder="Masukkan kata sandi"
+                                        autocomplete="current-password"
+                                        required
+                                        @error('password') aria-invalid="true" @enderror>
+                                    <button class="absolute inset-y-0 right-1 flex min-w-[44px] items-center justify-center rounded-lg text-on-surface-subtle transition-colors hover:text-on-surface"
+                                        id="togglePasswordBtn"
+                                        type="button"
+                                        aria-label="{{ __('Tampilkan atau sembunyikan password') }}">
+                                        <span class="material-symbols-outlined text-[19px]" id="eyeIcon" aria-hidden="true">visibility</span>
+                                    </button>
+                                </div>
+
+                                @error('password')
+                                    <p class="field__error">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            {{-- Lokasi terminal --}}
+                            <div class="field">
+                                <label class="field__label" for="branchSelect">
+                                    <span>{{ __('Lokasi Cabang Arena') }}</span>
+                                </label>
+
+                                <div class="relative">
+                                    <select class="field__input appearance-none" id="branchSelect" name="branch">
+                                        @foreach ($branches as $value => $label)
+                                            <option value="{{ $value }}">{{ $label }}</option>
+                                        @endforeach
+                                    </select>
+                                    <div class="field__icon" aria-hidden="true">
+                                        <span class="material-symbols-outlined text-[20px]">expand_more</span>
+                                    </div>
                                 </div>
                             </div>
 
-                            @error('email')
-                                <p class="field__error">{{ $message }}</p>
-                            @enderror
-                        </div>
-
-                        {{-- Password --}}
-                        <div class="field">
-                            <div class="flex items-center justify-between">
-                                <label class="field__label" for="accessKey">
-                                    <span class="material-symbols-outlined text-secondary text-[16px]">vpn_key</span>
-                                    {{ __('Kunci Akses (Password)') }}
+                            {{-- Ingat sesi --}}
+                            <div class="pt-1">
+                                <label class="inline-flex min-h-[44px] items-center gap-2.5 text-xs text-on-surface-muted select-none">
+                                    <input class="h-4 w-4 rounded border-control-border accent-accent-cyan"
+                                        type="checkbox"
+                                        name="remember"
+                                        value="1"
+                                        @checked(old('remember'))>
+                                    <span>{{ __('Ingat sesi login di perangkat ini') }}</span>
                                 </label>
-                                <a class="font-label-md text-label-md text-primary-container transition-colors hover:text-primary" href="#">
-                                    {{ __('Lupa sandi?') }}
-                                </a>
                             </div>
 
-                            <div class="relative">
-                                <input class="field__input"
-                                    id="accessKey"
-                                    name="password"
-                                    type="password"
-                                    placeholder="••••••••••••"
-                                    autocomplete="current-password"
-                                    required
-                                    @error('password') aria-invalid="true" @enderror>
-                                <button class="absolute right-4 top-1/2 flex -translate-y-1/2 items-center p-1 text-on-surface-variant transition-colors hover:text-on-surface"
-                                    id="togglePasswordBtn"
-                                    type="button"
-                                    aria-label="{{ __('Tampilkan atau sembunyikan password') }}">
-                                    <span class="material-symbols-outlined text-[20px]" id="eyeIcon">visibility</span>
+                            {{-- Tombol masuk --}}
+                            <div class="pt-1">
+                                <button class="btn-primary" id="submitAuthBtn" type="submit">
+                                    <span class="material-symbols-outlined text-[19px]" aria-hidden="true">login</span>
+                                    <span id="submitAuthLabel">{{ __('Masuk ke Dashboard') }}</span>
                                 </button>
                             </div>
-
-                            @error('password')
-                                <p class="field__error">{{ $message }}</p>
-                            @enderror
-                        </div>
-
-                        {{-- Lokasi terminal --}}
-                        <div class="field">
-                            <label class="field__label" for="branchSelect">
-                                <span class="material-symbols-outlined text-secondary text-[16px]">hub</span>
-                                {{ __('Penugasan Arena & Lokasi Terminal') }}
-                            </label>
-
-                            <div class="relative">
-                                <select class="field__input cursor-pointer appearance-none" id="branchSelect" name="branch">
-                                    @foreach ($branches as $value => $label)
-                                        <option class="bg-surface-container" value="{{ $value }}">{{ $label }}</option>
-                                    @endforeach
-                                </select>
-                                <div class="field__icon">
-                                    <span class="material-symbols-outlined text-[20px]">expand_more</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        {{-- Opsi tambahan --}}
-                        <div class="flex flex-col items-start justify-between gap-space-sm pt-space-xs sm:flex-row sm:items-center">
-                            <label class="group flex cursor-pointer select-none items-center gap-space-xs">
-                                <input class="h-4 w-4 cursor-pointer rounded border-0 bg-surface-container-highest accent-primary-container"
-                                    type="checkbox"
-                                    name="remember"
-                                    value="1"
-                                    @checked(old('remember'))>
-                                <span class="font-body-sm text-body-sm text-on-surface-variant transition-colors group-hover:text-on-surface">
-                                    {{ __('Ingat stasiun kerja ini di LAN Arena') }}
-                                </span>
-                            </label>
-
-                            <div class="flex items-center gap-1.5 font-label-tag text-label-tag uppercase text-secondary">
-                                <span class="h-1.5 w-1.5 rounded-full bg-secondary"></span>
-                                {{ __('NFC Reader Siap') }}
-                            </div>
-                        </div>
-
-                        {{-- Tombol masuk --}}
-                        <div class="pt-space-sm">
-                            <button class="btn-primary" id="submitAuthBtn" type="submit">
-                                <span class="material-symbols-outlined text-[20px]">login</span>
-                                <span id="submitAuthLabel">{{ __('Masuk ke Super Admin Terminal') }}</span>
-                                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-                            </button>
-                        </div>
-                    </form>
-                </div>
-
-                {{-- Akses cepat untuk akun seed demo --}}
-                <div class="mt-space-lg space-y-space-xs rounded-card bg-surface-container-highest/40 p-space-md pt-space-md">
-                    <div class="flex items-center justify-between">
-                        <span class="flex items-center gap-1 font-label-tag text-label-tag uppercase text-on-surface-variant">
-                            <span class="material-symbols-outlined text-primary text-[14px]">bolt</span>
-                            {{ __('Akses cepat akun seed lokal') }}
-                        </span>
-                        <span class="font-label-tag text-label-tag uppercase text-secondary">{{ __('1-Klik Isi Form') }}</span>
+                        </form>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-space-xs pt-1">
+                    {{-- Akses cepat untuk akun seed demo --}}
+                    <div class="mt-6 rounded-2xl border border-surface-border bg-surface p-4">
+                        <div class="mb-2.5 flex items-center justify-between gap-2">
+                            <span class="text-xs font-semibold text-on-surface">
+                                {{ __('Pengujian Lokal (Seed Account)') }}
+                            </span>
+                            <span class="font-mono text-[11px] text-on-surface-subtle">
+                                {{ __('1-klik isi form') }}
+                            </span>
+                        </div>
+
                         <button class="preset-chip" type="button"
                             data-preset
                             data-preset-email="{{ $demoAccount['email'] }}"
                             data-preset-password="{{ $demoAccount['password'] }}"
                             data-preset-role="super-admin">
-                            <span class="h-2 w-2 rounded-full bg-tertiary"></span>
-                            <span>{{ $demoAccount['label'] }} — {{ $demoAccount['email'] }}</span>
+                            <span class="font-mono text-xs text-accent-cyan">{{ $demoAccount['email'] }}</span>
+                            <span class="text-xs text-on-surface-subtle">{{ $demoAccount['label'] }}</span>
                         </button>
                     </div>
-                </div>
+                </section>
             </div>
         </div>
-    </div>
+    </main>
 
-    {{-- Strip perangkat keras aktif --}}
-    <div class="relative z-10 flex w-full flex-wrap items-center justify-between gap-space-md rounded-full bg-surface-container-low/70 px-space-lg py-space-sm shadow-md backdrop-blur-md">
-        <div class="flex flex-wrap items-center gap-space-lg">
-            @foreach ($peripherals as $device)
-                <div class="flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant">
-                    <span class="material-symbols-outlined {{ $device['tone'] }} text-[16px]">{{ $device['icon'] }}</span>
-                    <span>{{ $device['label'] }}: <strong class="text-on-surface">{{ $device['value'] }}</strong></span>
-                </div>
-            @endforeach
-        </div>
-
-        <div class="flex items-center gap-space-xs font-label-tag text-label-tag uppercase text-secondary">
-            <span class="material-symbols-outlined text-[16px]">verified</span>
-            <span>{{ __('Verified QARVEXA Node #SEN-01') }}</span>
-        </div>
-    </div>
-</main>
-
-<footer class="relative z-10 flex w-full flex-col items-center justify-between gap-space-md px-gutter-sm py-space-lg font-label-md text-label-md text-on-surface-variant md:px-margin-desktop">
-    <div class="flex items-center gap-space-sm">
-        <span class="flex items-center gap-space-xs">
-            <span class="h-2 w-2 animate-pulse rounded-full bg-secondary"></span>
-            QARVEXA Core v2.4.0
-        </span>
-        <span class="opacity-40">&bull;</span>
-        <span>{{ __('Arena & Hardware Ops') }}</span>
-    </div>
-
-    <div class="flex items-center gap-space-lg">
-        <a class="transition-colors hover:text-on-surface" href="#">{{ __('Security Policy') }}</a>
-        <a class="transition-colors hover:text-on-surface" href="#">{{ __('Support Desk') }}</a>
-        <a class="transition-colors hover:text-on-surface" href="#">{{ __('System Status') }}</a>
-    </div>
-</footer>
+    <footer class="flex flex-col items-center justify-between gap-2 pt-6 text-xs text-on-surface-subtle sm:flex-row">
+        <span>&copy; {{ date('Y') }} QARVEXA Arena Hub</span>
+        <a href="{{ route('home') }}" class="font-medium text-accent-cyan transition-colors hover:text-on-surface">
+            {{ __('Lihat Halaman Pelanggan') }}
+        </a>
+    </footer>
+</div>
 </body>
 </html>
