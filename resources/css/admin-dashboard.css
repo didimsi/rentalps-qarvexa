@@ -1,0 +1,1524 @@
+/* ==========================================================================
+   QARVEXA Arena Hub — Admin Dashboard
+   --------------------------------------------------------------------------
+   Stylesheet khusus konsol operasional admin (sidebar + command center).
+   Dipisah dari view Blade agar mudah dirawat dan tidak menumpuk <style> inline.
+
+   Struktur file:
+     1. Import engine Tailwind
+     2. Design token  (@theme)
+     3. Base layer
+     4. Layout layer   (sidebar, topbar, panel)
+     5. Component layer (kartu, station, tabel, tombol)
+     6. Utility layer
+   ========================================================================== */
+
+@import 'tailwindcss';
+
+/* Utilities yang dipakai di view ikut di-*generate* oleh Tailwind. */
+@source '../views/admin/**/*.blade.php';
+
+/* --------------------------------------------------------------------------
+   2. DESIGN TOKEN
+   -------------------------------------------------------------------------- */
+@theme {
+    /* --- Primary (oranye) --- */
+    --color-primary: #ffb59a;
+    --color-primary-container: #ff6b2c;
+    --color-primary-fixed: #ffdbcf;
+    --color-primary-fixed-dim: #ffb59a;
+    --color-on-primary: #5b1b00;
+    /* Teks di atas tombol oranye: #5c1c00 cuma 4.56:1, di bawah ambang AA.
+       Digelapkan ke #2b0c00 supaya 6.4:1 dan tetap terbaca saat:hover. */
+    --color-on-primary-container: #2b0c00;
+    --color-on-primary-fixed: #2b0c00;
+    --color-on-primary-fixed-variant: #6b2200;
+    --color-inverse-primary: #a83900;
+
+    /* --- Secondary (biru) --- */
+    --color-secondary: #7bd0ff;
+    --color-secondary-container: #00a6e0;
+    --color-secondary-fixed: #c4e7ff;
+    --color-secondary-fixed-dim: #7bd0ff;
+    --color-on-secondary: #00354a;
+    --color-on-secondary-container: #00374d;
+    --color-on-secondary-fixed: #001e2c;
+    --color-on-secondary-fixed-variant: #004c69;
+
+    /* --- Tertiary (indigo) --- */
+    --color-tertiary: #b7bdf5;
+    --color-tertiary-container: #8d93e1;
+    --color-tertiary-fixed: #e0e0ff;
+    --color-tertiary-fixed-dim: #bec2ff;
+    --color-on-tertiary: #22286f;
+    --color-on-tertiary-container: #232970;
+    --color-on-tertiary-fixed: #090e5b;
+    --color-on-tertiary-fixed-variant: #394087;
+
+    /* --- Surface (kebiruan gelap) --- */
+    --color-background: #0c0f32;
+    --color-surface: #0c0f32;
+    --color-surface-dim: #0c0f32;
+    --color-surface-bright: #33365a;
+    --color-surface-tint: #ffb59a;
+    --color-surface-variant: #2f3256;
+    --color-surface-container-lowest: #070a2d;
+    --color-surface-container-low: #15183b;
+    --color-surface-container: #191c3f;
+    --color-surface-container-high: #24274a;
+    /* #2f3256 lama hanya 1.4:1 vs kartu #15183b — hairline hampir tak terlihat.
+       Dinaikkan ke #3a3f6e (1.73:1) supaya batas kartu terbaca tanpa thickened. */
+    --color-surface-container-highest: #3a3f6e;
+
+    /* --- On-surface / outline ---
+       Netral lama #e2bfb3 (peach) & #a98a7f (coklat hangat) memang kontrasnya
+       cukup, tapi hue-nya hangat dan bertabrakan dengan surface navy + aksen oranye,
+       bikin teks terbaca keruh. Diganti abu-abu dingin dengan rasio kontras
+       setara atau lebih baik terhadap semua surface. */
+    --color-on-background: #e6e9f5;
+    --color-on-surface: #e6e9f5;
+    --color-on-surface-variant: #aab2ce;
+    --color-outline: #828ab0;
+    --color-outline-variant: #39406b;
+    --color-inverse-surface: #e6e9f5;
+    --color-inverse-on-surface: #2a2d51;
+
+    /* --- Error --- */
+    --color-error: #ffb4ab;
+    --color-error-container: #93000a;
+    --color-on-error: #690005;
+    --color-on-error-container: #ffdad6;
+
+    /* --- Font family ---
+       Dua keluarga saja, satu peran masing-masing:
+         Manrope  -> judul, wordmark, angka besar (karakter tegas, geometris)
+         Inter    -> seluruh UI, label, paragraf, dan angka kecil
+       Bukan 3 keluarga seperti desain awal, itu yang bikin terasa ramai. */
+    --font-display: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --font-display-mobile: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --font-headline: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --font-headline-lg: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --font-headline-md: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --font-headline-sm: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --font-label: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-label-lg: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-label-md: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-label-tag: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-body-lg: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-body-md: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-body-sm: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    /* --- Font size ---
+       Skala diperkecil & rapat. Perbedaan antar tingkat sengaja tipis supaya
+       hierarki terbaca dari bobot & warna, bukan dari lonjakan ukuran. */
+    --text-display: 52px;
+    --text-display--line-height: 60px;
+    --text-display--letter-spacing: -0.03em;
+    --text-display--font-weight: 700;
+    --text-display-mobile: 36px;
+    --text-display-mobile--line-height: 44px;
+    --text-display-mobile--letter-spacing: -0.02em;
+    --text-display-mobile--font-weight: 700;
+    --text-headline-lg: 32px;
+    --text-headline-lg--line-height: 40px;
+    --text-headline-lg--letter-spacing: -0.02em;
+    --text-headline-lg--font-weight: 700;
+    --text-headline-lg-mobile: 26px;
+    --text-headline-lg-mobile--line-height: 34px;
+    --text-headline-lg-mobile--letter-spacing: -0.01em;
+    --text-headline-lg-mobile--font-weight: 700;
+    --text-headline-md: 26px;
+    --text-headline-md--line-height: 34px;
+    --text-headline-md--letter-spacing: -0.02em;
+    --text-headline-md--font-weight: 700;
+    --text-headline-sm: 20px;
+    --text-headline-sm--line-height: 28px;
+    --text-headline-sm--letter-spacing: -0.01em;
+    --text-headline-sm--font-weight: 600;
+    --text-body-lg: 16px;
+    --text-body-lg--line-height: 26px;
+    --text-body-lg--font-weight: 400;
+    --text-body-md: 14px;
+    --text-body-md--line-height: 22px;
+    --text-body-md--font-weight: 400;
+    --text-body-sm: 12px;
+    --text-body-sm--line-height: 18px;
+    --text-body-sm--font-weight: 400;
+    --text-label-lg: 13px;
+    --text-label-lg--line-height: 18px;
+    --text-label-lg--letter-spacing: 0em;
+    --text-label-lg--font-weight: 600;
+    --text-label-md: 12px;
+    --text-label-md--line-height: 16px;
+    --text-label-md--letter-spacing: 0.01em;
+    --text-label-md--font-weight: 500;
+    --text-label-tag: 11px;
+    --text-label-tag--line-height: 14px;
+    --text-label-tag--letter-spacing: 0.06em;
+    --text-label-tag--font-weight: 600;
+
+    /* --- Spacing --- */
+    --spacing-space-xs: 0.25rem;
+    --spacing-space-sm: 0.5rem;
+    --spacing-space-md: 1rem;
+    --spacing-space-lg: 1.5rem;
+    --spacing-space-xl: 2.5rem;
+    --spacing-space-2xl: 4rem;
+    --spacing-gutter-sm: 1rem;
+    --spacing-gutter: 1.5rem;
+    --spacing-margin-mobile: 1.25rem;
+    --spacing-margin-desktop: 4rem;
+
+    /* --- Border radius (alias DEFAULT agar konsisten dengan desain awal) --- */
+    --radius-DEFAULT: 1rem;
+    --radius-card: 1rem;
+    --radius-panel: 2rem;
+    --radius-hero: 3rem;
+}
+
+/* --------------------------------------------------------------------------
+   2b. LIGHT THEME SCOPE — Dashboard (Aqua Studio)
+   --------------------------------------------------------------------------
+   Palet mengikuti logo QARVEXA: cyan (#00F9FD), oranye (#FF6B2C), navy
+   (#010930). Token hanya aktif saat <html class="theme-light">, jadi halaman
+   admin lain yang tidak memakai class ini tetap bertema gelap.
+
+   Arah "Aqua Studio": cyan jadi aksen utama, permukaan aqua sangat muda,
+   teks navy. Oranye dipakai khusus status peringatan agar makna alert tidak
+   tertukar dengan status normal. Sidebar tetap navy gelap dengan efek glossy.
+   -------------------------------------------------------------------------- */
+html.theme-light {
+    color-scheme: light;
+
+    /* --- Primary (cyan sebagai aksen utama) --- */
+    --color-primary: #007a8f;
+    --color-primary-container: #06b6d4;
+    --color-primary-fixed: #c9f8fd;
+    --color-primary-fixed-dim: #7bd0ff;
+    --color-on-primary: #ffffff;
+    --color-on-primary-container: #002b33;
+    --color-on-primary-fixed: #002b33;
+    --color-on-primary-fixed-variant: #005468;
+    --color-inverse-primary: #7bd0ff;
+
+    /* --- Secondary (cyan pekat untuk status) --- */
+    --color-secondary: #006b7d;
+    --color-secondary-container: #22c3d9;
+    --color-secondary-fixed: #c9f8fd;
+    --color-secondary-fixed-dim: #7bd0ff;
+    --color-on-secondary: #ffffff;
+    --color-on-secondary-container: #00303a;
+    --color-on-secondary-fixed: #00202a;
+    --color-on-secondary-fixed-variant: #005468;
+
+    /* --- Tertiary (indigo, status reserved) --- */
+    --color-tertiary: #4f56c9;
+    --color-tertiary-container: #8d93e1;
+    --color-tertiary-fixed: #e0e0ff;
+    --color-tertiary-fixed-dim: #bec2ff;
+    --color-on-tertiary: #ffffff;
+    --color-on-tertiary-container: #232970;
+    --color-on-tertiary-fixed: #090e5b;
+    --color-on-tertiary-fixed-variant: #394087;
+
+    /* --- Surface (biru muda selaras sidebar glossy) --- */
+    --color-background: #e9f5fb;
+    --color-surface: #e9f5fb;
+    --color-surface-dim: #d9edf7;
+    --color-surface-bright: #ffffff;
+    --color-surface-tint: #06b6d4;
+    --color-surface-variant: #d3e8f3;
+    --color-surface-container-lowest: #ffffff;
+    --color-surface-container-low: #fffdfb;
+    --color-surface-container: #e0f0f8;
+    --color-surface-container-high: #d2e8f3;
+    --color-surface-container-highest: #c4dfee;
+
+    /* --- On-surface / outline (navy logo) --- */
+    --color-on-background: #0b1230;
+    --color-on-surface: #0b1230;
+    --color-on-surface-variant: #3f5c63;
+    --color-outline: #54717a;
+    --color-outline-variant: #b9dce1;
+    --color-inverse-surface: #0b1230;
+    --color-inverse-on-surface: #eefafb;
+
+    /* --- Error --- */
+    --color-error: #b3261e;
+    --color-error-container: #ffdad6;
+    --color-on-error: #ffffff;
+    --color-on-error-container: #410e0b;
+
+    /* --- Alert (oranye, khusus status peringatan) --- */
+    --color-alert: #c2410c;
+    --color-alert-container: #ff6b2c;
+
+    /* --- Tipografi dashboard --- */
+    --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-display-mobile: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-headline: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-headline-lg: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-headline-md: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-headline-sm: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* --------------------------------------------------------------------------
+   2c. LIGHT THEME VARIANTS — Senja & Mint
+   --------------------------------------------------------------------------
+   Menimpa token warna sky agar pengaturan tema global langsung terasa.
+   Struktur tetap sama: permukaan terang, teks gelap, aksen hangat/segar.
+   -------------------------------------------------------------------------- */
+html.theme-light.theme-sunset {
+    color-scheme: light;
+
+    --color-primary: #b23a1f;
+    --color-primary-container: #f97316;
+    --color-primary-fixed: #ffe3d4;
+    --color-primary-fixed-dim: #ffb59a;
+    --color-on-primary: #ffffff;
+    --color-on-primary-container: #3a1406;
+    --color-on-primary-fixed: #3a1406;
+    --color-on-primary-fixed-variant: #8a2c10;
+    --color-inverse-primary: #ffb59a;
+
+    --color-secondary: #9a3412;
+    --color-secondary-container: #fdba74;
+    --color-secondary-fixed: #ffedd5;
+    --color-secondary-fixed-dim: #fdba74;
+    --color-on-secondary: #ffffff;
+    --color-on-secondary-container: #431407;
+    --color-on-secondary-fixed: #431407;
+    --color-on-secondary-fixed-variant: #7c2d12;
+
+    --color-tertiary: #7c3aed;
+    --color-tertiary-container: #c4b5fd;
+    --color-tertiary-fixed: #ede9fe;
+    --color-tertiary-fixed-dim: #c4b5fd;
+    --color-on-tertiary: #ffffff;
+    --color-on-tertiary-container: #2e1065;
+    --color-on-tertiary-fixed: #2e1065;
+    --color-on-tertiary-fixed-variant: #5b21b6;
+
+    --color-background: #fdf3ea;
+    --color-surface: #fdf3ea;
+    --color-surface-dim: #f6e5d5;
+    --color-surface-bright: #ffffff;
+    --color-surface-tint: #f97316;
+    --color-surface-variant: #f3ddc8;
+    --color-surface-container-lowest: #ffffff;
+    --color-surface-container-low: #fffaf5;
+    --color-surface-container: #f9ead9;
+    --color-surface-container-high: #f3ddc8;
+    --color-surface-container-highest: #ecd0b5;
+
+    --color-on-background: #2b1608;
+    --color-on-surface: #2b1608;
+    --color-on-surface-variant: #6b4a33;
+    --color-outline: #8a6a52;
+    --color-outline-variant: #ddc1a8;
+    --color-inverse-surface: #2b1608;
+    --color-inverse-on-surface: #fff4e8;
+
+    --color-error: #b3261e;
+    --color-error-container: #ffdad6;
+    --color-on-error: #ffffff;
+    --color-on-error-container: #410e0b;
+
+    --color-alert: #c2410c;
+    --color-alert-container: #ea580c;
+}
+
+html.theme-light.theme-sunset .sidebar {
+    --color-on-surface: #3a1d0b;
+    --color-on-surface-variant: #6b4a33;
+    --color-outline: #8a6a52;
+    --color-outline-variant: #ddc1a8;
+    --color-primary: #c2410c;
+    --color-primary-container: #f97316;
+    --color-secondary: #9a3412;
+    --color-secondary-container: #ea580c;
+
+    color-scheme: light;
+    background-color: #fbe8d6;
+    background-image:
+        radial-gradient(95% 55% at 0% 0%, rgba(251, 146, 60, 0.50) 0%, rgba(251, 146, 60, 0) 62%),
+        radial-gradient(100% 70% at 100% 100%, rgba(244, 114, 182, 0.45) 0%, rgba(244, 114, 182, 0) 66%),
+        linear-gradient(160deg, #ffe4cc 0%, #fdf3ea 45%, #ffe1e8 100%);
+}
+
+html.theme-light.theme-mint {
+    color-scheme: light;
+
+    --color-primary: #047857;
+    --color-primary-container: #10b981;
+    --color-primary-fixed: #d1fae5;
+    --color-primary-fixed-dim: #6ee7b7;
+    --color-on-primary: #ffffff;
+    --color-on-primary-container: #022c22;
+    --color-on-primary-fixed: #022c22;
+    --color-on-primary-fixed-variant: #065f46;
+    --color-inverse-primary: #6ee7b7;
+
+    --color-secondary: #0f766e;
+    --color-secondary-container: #5eead4;
+    --color-secondary-fixed: #ccfbf1;
+    --color-secondary-fixed-dim: #5eead4;
+    --color-on-secondary: #ffffff;
+    --color-on-secondary-container: #042f2e;
+    --color-on-secondary-fixed: #042f2e;
+    --color-on-secondary-fixed-variant: #115e59;
+
+    --color-tertiary: #2563eb;
+    --color-tertiary-container: #93c5fd;
+    --color-tertiary-fixed: #dbeafe;
+    --color-tertiary-fixed-dim: #93c5fd;
+    --color-on-tertiary: #ffffff;
+    --color-on-tertiary-container: #172554;
+    --color-on-tertiary-fixed: #172554;
+    --color-on-tertiary-fixed-variant: #1e40af;
+
+    --color-background: #eefbf4;
+    --color-surface: #eefbf4;
+    --color-surface-dim: #dcf5e7;
+    --color-surface-bright: #ffffff;
+    --color-surface-tint: #10b981;
+    --color-surface-variant: #d3eddf;
+    --color-surface-container-lowest: #ffffff;
+    --color-surface-container-low: #f7fffb;
+    --color-surface-container: #e3f7ec;
+    --color-surface-container-high: #d3eddf;
+    --color-surface-container-highest: #c3e4d4;
+
+    --color-on-background: #06281e;
+    --color-on-surface: #06281e;
+    --color-on-surface-variant: #345a4c;
+    --color-outline: #537a6b;
+    --color-outline-variant: #b5d8c8;
+    --color-inverse-surface: #06281e;
+    --color-inverse-on-surface: #edfdf5;
+
+    --color-error: #b3261e;
+    --color-error-container: #ffdad6;
+    --color-on-error: #ffffff;
+    --color-on-error-container: #410e0b;
+
+    --color-alert: #b45309;
+    --color-alert-container: #f59e0b;
+}
+
+html.theme-light.theme-mint .sidebar {
+    --color-on-surface: #06281e;
+    --color-on-surface-variant: #2f5548;
+    --color-outline: #537a6b;
+    --color-outline-variant: #b5d8c8;
+    --color-primary: #047857;
+    --color-primary-container: #10b981;
+    --color-secondary: #0f766e;
+    --color-secondary-container: #14b8a6;
+
+    color-scheme: light;
+    background-color: #e2f8ee;
+    background-image:
+        radial-gradient(95% 55% at 0% 0%, rgba(45, 212, 191, 0.45) 0%, rgba(45, 212, 191, 0) 62%),
+        radial-gradient(100% 70% at 100% 100%, rgba(163, 230, 53, 0.35) 0%, rgba(163, 230, 53, 0) 66%),
+        linear-gradient(160deg, #d6f5e8 0%, #eefbf4 45%, #e9fbe0 100%);
+}
+
+/* --------------------------------------------------------------------------
+   2d. DARK THEME — Liquid glass netral (graphite)
+   --------------------------------------------------------------------------
+   Saat tema gelap dipilih, sidebar, nav-link, dan tombol tidak lagi memakai
+   kaca putih dengan sapuan cyan/oranye. Semua diganti kaca graphite netral
+   agar menyatu dengan permukaan navy gelap.
+   -------------------------------------------------------------------------- */
+html.theme-dark .sidebar {
+    background-color: #111427;
+    background-image:
+        radial-gradient(95% 55% at 0% 0%, rgba(148, 163, 184, 0.16) 0%, rgba(148, 163, 184, 0) 62%),
+        radial-gradient(100% 70% at 100% 100%, rgba(100, 116, 139, 0.18) 0%, rgba(100, 116, 139, 0) 66%),
+        linear-gradient(160deg, #171b34 0%, #111427 50%, #0c0f22 100%);
+    border-right-color: rgba(148, 163, 184, 0.16);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        inset -1px 0 0 rgba(148, 163, 184, 0.08),
+        0 10px 40px rgba(0, 0, 0, 0.45);
+}
+
+html.theme-dark .sidebar.is-open {
+    box-shadow:
+        0 0 48px rgba(0, 0, 0, 0.55),
+        0 0 80px rgba(148, 163, 184, 0.12);
+}
+
+html.theme-dark .sidebar__brand img {
+    filter: drop-shadow(0 2px 8px rgba(148, 163, 184, 0.28));
+}
+
+html.theme-dark .sidebar__section-label {
+    color: rgba(203, 213, 225, 0.55);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+}
+
+html.theme-dark .sidebar__node {
+    background-color: rgba(148, 163, 184, 0.06);
+    border-color: rgba(148, 163, 184, 0.20);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 4px 14px rgba(0, 0, 0, 0.35);
+    -webkit-backdrop-filter: blur(8px) saturate(120%);
+    backdrop-filter: blur(8px) saturate(120%);
+}
+
+html.theme-dark .nav-link,
+html.theme-dark .sidebar .btn {
+    border-color: rgba(148, 163, 184, 0.18);
+    background-color: rgba(148, 163, 184, 0.07);
+    background-image: linear-gradient(180deg,
+        rgba(255, 255, 255, 0.09) 0%,
+        rgba(255, 255, 255, 0.02) 55%,
+        rgba(255, 255, 255, 0.05) 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        inset 0 -1px 0 rgba(148, 163, 184, 0.10),
+        0 3px 10px rgba(0, 0, 0, 0.35);
+    color: #cbd5e1;
+}
+
+html.theme-dark .nav-link::before,
+html.theme-dark .sidebar .btn::before {
+    background-image: linear-gradient(180deg, #94a3b8 0%, #64748b 100%);
+}
+
+html.theme-dark .nav-link::after,
+html.theme-dark .sidebar .btn::after {
+    background-image: linear-gradient(180deg, #64748b 0%, #475569 100%);
+}
+
+html.theme-dark .nav-link:hover,
+html.theme-dark .sidebar .btn:hover {
+    color: #ffffff;
+    border-color: rgba(203, 213, 225, 0.45);
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+html.theme-dark .nav-link:hover .material-symbols-outlined,
+html.theme-dark .sidebar .btn:hover .material-symbols-outlined {
+    color: #ffffff;
+}
+
+html.theme-dark .nav-link--active {
+    color: #f8fafc;
+    background-color: rgba(148, 163, 184, 0.18);
+    background-image: linear-gradient(120deg,
+        rgba(148, 163, 184, 0.24) 0%,
+        rgba(255, 255, 255, 0.07) 55%,
+        rgba(255, 255, 255, 0.02) 100%);
+    border-color: rgba(203, 213, 225, 0.35);
+    box-shadow:
+        inset 3px 0 0 #cbd5e1,
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+html.theme-dark .nav-link--active:hover {
+    border-color: rgba(203, 213, 225, 0.55);
+    box-shadow:
+        inset 3px 0 0 #e2e8f0,
+        0 8px 24px rgba(0, 0, 0, 0.50);
+}
+
+html.theme-dark .nav-link--active .material-symbols-outlined {
+    color: #e2e8f0;
+}
+
+/* --------------------------------------------------------------------------
+   SIDEBAR GLOSSY — BIRU MUDA & ORANYE
+   --------------------------------------------------------------------------
+   Sidebar memakai gradasi glossy biru muda dengan aksen oranye. Token teks
+   disetel gelap agar tetap terbaca di atas permukaan terang.
+   -------------------------------------------------------------------------- */
+html.theme-light .sidebar {
+    --color-surface-container-lowest: #d7eef6;
+    --color-surface-container-low: #e4f5fa;
+    --color-surface-container: #eef9fc;
+    --color-surface-container-high: #d5ecf4;
+    --color-surface-container-highest: #c2e3ee;
+
+    --color-on-surface: #062a3a;
+    --color-on-surface-variant: #1f4658;
+    --color-outline: #3f6373;
+    --color-outline-variant: #9cc4cf;
+
+    --color-primary: #0891b2;
+    --color-primary-container: #06b6d4;
+    --color-on-primary-container: #002b33;
+    --color-secondary: #0e7490;
+    --color-secondary-container: #00a6e0;
+    --color-tertiary: #9a5b2a;
+
+    color-scheme: light;
+    background-color: #e6f6fb;
+    background-image:
+        radial-gradient(95% 55% at 0% 0%, rgba(56, 189, 248, 0.55) 0%, rgba(56, 189, 248, 0) 62%),
+        radial-gradient(100% 70% at 100% 100%, rgba(255, 138, 76, 0.60) 0%, rgba(255, 138, 76, 0) 66%),
+        radial-gradient(70% 45% at 88% 12%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 60%),
+        linear-gradient(160deg, #c9f0fb 0%, #eef9fc 45%, #ffe6d6 100%);
+    border-color: rgba(255, 255, 255, 0.65);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.90),
+        inset 1px 0 0 rgba(255, 255, 255, 0.50),
+        inset -1px 0 0 rgba(6, 182, 212, 0.18),
+        0 10px 40px rgba(6, 182, 212, 0.18);
+}
+
+html.theme-light .sidebar.is-open {
+    box-shadow:
+        0 0 48px rgba(255, 138, 76, 0.24),
+        0 0 80px rgba(6, 182, 212, 0.28);
+}
+
+/* Logo diberi glow lembut supaya menyatu dengan sidebar glossy. */
+html.theme-light .sidebar__brand img {
+    filter: drop-shadow(0 2px 8px rgba(8, 145, 178, 0.35));
+}
+
+html.theme-light .sidebar__section-label {
+    color: #3f6373;
+}
+
+/* Efek liquid glass + panel skew nav-link & tombol sidebar didefinisikan di
+   layer components (.nav-link / .sidebar .btn). */
+
+html.theme-light .nav-link--active .material-symbols-outlined {
+    color: #0891b2;
+}
+
+html.theme-light .sidebar__node {
+    background-color: rgba(255, 255, 255, 0.45);
+    border-color: rgba(255, 255, 255, 0.65);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 4px 14px rgba(6, 182, 212, 0.12);
+    -webkit-backdrop-filter: blur(8px) saturate(140%);
+    backdrop-filter: blur(8px) saturate(140%);
+}
+
+/* Area konten diberi ambience biru muda + oranye agar senada dengan sidebar. */
+html.theme-light .page {
+    background-color: var(--color-surface);
+    background-image:
+        radial-gradient(55% 40% at 0% 0%, rgba(56, 189, 248, 0.14) 0%, rgba(56, 189, 248, 0) 60%),
+        radial-gradient(55% 45% at 100% 100%, rgba(255, 138, 76, 0.14) 0%, rgba(255, 138, 76, 0) 65%);
+    background-attachment: fixed;
+}
+
+/* Topbar dibuat kaca transparan supaya menyambung dengan sidebar glossy. */
+html.theme-light .topbar {
+    background-color: rgba(255, 255, 255, 0.72);
+    border-bottom-color: rgba(6, 182, 212, 0.18);
+    box-shadow: 0 6px 20px rgba(6, 182, 212, 0.08);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+}
+
+/* Panah select dibuat lebih pekat agar terbaca di background putih. */
+html.theme-light select.input {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2354717a'%3E%3Cpath d='M5.5 7.5 10 12l4.5-4.5'/%3E%3C/svg%3E");
+}
+
+/* Tombol utama cyan: hover digelapkan, teks putih tetap kontras. */
+html.theme-light .btn--primary:hover,
+html.theme-light .btn--accent:hover {
+    background-color: #006b7d;
+    color: #ffffff;
+}
+
+/* Oranye khusus status peringatan, bukan aksen normal. */
+html.theme-light .station__timer--alert .station__timer-label,
+html.theme-light .station__timer--alert .station__timer-value,
+html.theme-light .badge--dp,
+html.theme-light .stat-card__delta {
+    color: var(--color-alert);
+}
+
+html.theme-light .progress__bar--alert,
+html.theme-light .station__bar--expiring {
+    background-color: var(--color-alert-container);
+}
+
+/* Label aksen unit memakai cyan utama di atas kartu putih. */
+html.theme-light .station__booth--rig {
+    color: var(--color-primary);
+}
+
+/* Scrim mobile di atas konten terang butuh overlay navy, bukan putih. */
+html.theme-light .sidebar__scrim {
+    background-color: rgba(1, 9, 48, 0.62);
+}
+
+html.theme-light .panel__title,
+html.theme-light .station__code,
+html.theme-light .empty__title,
+html.theme-light .sidebar__wordmark {
+    font-family: var(--font-display);
+}
+
+html.theme-light .sidebar__wordmark {
+    letter-spacing: 0.16em;
+}
+
+html.theme-light .page-header__title {
+    letter-spacing: -0.01em;
+}
+
+html.theme-light .stat-card__value,
+html.theme-light .station__timer-value,
+html.theme-light .feed-item__amount,
+html.theme-light .table__code,
+html.theme-light .table__time,
+html.theme-light .health-chip__value,
+html.theme-light [data-clock] {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+html.theme-light .nav-link,
+html.theme-light .sidebar__section-label,
+html.theme-light .sidebar__node,
+html.theme-light .sidebar .btn {
+    font-family: var(--font-display);
+}
+
+html.theme-light .nav-link,
+html.theme-light .sidebar .btn {
+    letter-spacing: 0.01em;
+}
+
+html.theme-light .nav-link--active {
+    font-weight: 600;
+}
+
+html.theme-light .sidebar__section-label {
+    font-weight: 600;
+    letter-spacing: 0.12em;
+}
+
+html.theme-light .sidebar__tagline,
+html.theme-light .sidebar__node-id,
+html.theme-light .sidebar__node .tabular-nums {
+    font-family: var(--font-mono);
+}
+
+html.theme-light .sidebar__tagline {
+    letter-spacing: 0.14em;
+}
+
+/* --------------------------------------------------------------------------
+   3. BASE
+   -------------------------------------------------------------------------- */
+@layer base {
+    html {
+        color-scheme: dark;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-background font-body-md text-body-md text-on-surface antialiased;
+        /* Inter & Manrope sama-sama punya sumbu x/y rendah; optic tweak ini
+           membuat teks kecil tetap rapat tanpa harus mengecilkan ukuran. */
+        font-feature-settings: 'cv05' 1, 'ss03' 1;
+        text-rendering: optimizeLegibility;
+    }
+
+    /* Ikon Material Symbols */
+    .material-symbols-outlined {
+        @apply select-none align-middle;
+    }
+
+    ::-webkit-scrollbar {
+        @apply hidden;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-secondary;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   4. LAYOUT & COMPONENT
+   -------------------------------------------------------------------------- */
+@layer components {
+
+    /* ============================ SHELL ============================ */
+
+.sidebar {
+        @apply fixed inset-y-0 left-0 z-50 flex w-72 flex-col justify-between
+               border-r border-surface-container-highest/60 bg-surface-container-low
+               max-lg:translate-x-[-100%] max-lg:transition-transform max-lg:duration-200;
+    }
+
+    .sidebar.is-open {
+        @apply max-lg:translate-x-0 max-lg:shadow-[0_0_48px_rgba(7,10,45,0.6)];
+    }
+
+    .sidebar__brand {
+        @apply flex h-20 items-center gap-space-sm px-space-lg;
+    }
+
+.sidebar__wordmark {
+        @apply text-label-lg text-label-lg font-bold tracking-[0.12em] text-on-surface;
+    }
+
+.sidebar__tagline {
+        @apply mt-0.5 text-[11px] tracking-wide text-outline;
+    }
+
+    .sidebar__section-label {
+        @apply px-space-md pb-space-xs pt-space-lg text-[11px] tracking-wide text-outline/60;
+    }
+
+    .sidebar__nav {
+        @apply flex flex-col gap-1 px-space-sm;
+    }
+
+    /* Liquid glass + panel skew: dasar kaca tembus pandang dengan dua panel
+       miring (cyan & oranye) yang menyapu masuk saat hover, mengikuti palet
+       QARVEXA. */
+    .nav-link {
+        @apply relative flex items-center gap-space-sm overflow-hidden rounded-md px-space-md py-2
+               text-label-md text-label-md text-on-surface-variant;
+        z-index: 1;
+        transition: all 0.5s ease-in;
+        border: 1px solid rgba(255, 255, 255, 0.60);
+        background-color: rgba(255, 255, 255, 0.35);
+        background-image: linear-gradient(180deg,
+            rgba(255, 255, 255, 0.55) 0%,
+            rgba(255, 255, 255, 0.12) 55%,
+            rgba(255, 255, 255, 0.30) 100%);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.85),
+            inset 0 -1px 0 rgba(6, 182, 212, 0.12),
+            0 3px 10px rgba(6, 182, 212, 0.14);
+        -webkit-backdrop-filter: blur(14px) saturate(160%);
+        backdrop-filter: blur(14px) saturate(160%);
+    }
+
+    .nav-link::before,
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        width: 0;
+        height: 100%;
+        transform: skew(15deg);
+        transition: all 0.5s;
+        z-index: -1;
+    }
+
+    .nav-link::before {
+        left: -10px;
+        background-image: linear-gradient(180deg, #06b6d4 0%, #00a6e0 100%);
+    }
+
+    .nav-link::after {
+        right: -10px;
+        background-image: linear-gradient(180deg, #ff7a36 0%, #ff6b2c 100%);
+    }
+
+    .nav-link:hover::before,
+    .nav-link:hover::after {
+        width: 58%;
+    }
+
+    .nav-link:hover {
+        @apply text-white;
+        border-color: rgba(34, 211, 238, 0.55);
+        box-shadow:
+            0 8px 22px rgba(6, 182, 212, 0.28),
+            0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-link:hover .material-symbols-outlined {
+        @apply text-white;
+    }
+
+    /* Konten tetap di atas lapisan kilau kaca. */
+    .nav-link > *,
+    .sidebar .btn > * {
+        position: relative;
+        z-index: 1;
+    }
+
+/* Aktif ditandai garis accent tipis + kaca bernuansa cyan, bukan blok warna
+       besar. #191c3f lama hanya 1.04:1 vs sidebar jadi tak terbaca. */
+    .nav-link--active {
+        color: #062a3a;
+        background-color: rgba(6, 182, 212, 0.16);
+        background-image: linear-gradient(120deg,
+            rgba(6, 182, 212, 0.22) 0%,
+            rgba(255, 255, 255, 0.45) 45%,
+            rgba(255, 255, 255, 0.25) 100%);
+        border-color: rgba(8, 145, 178, 0.45);
+        box-shadow:
+            inset 3px 0 0 #0891b2,
+            inset 0 1px 0 rgba(255, 255, 255, 0.85),
+            0 6px 18px rgba(6, 182, 212, 0.20);
+    }
+
+    .nav-link--active:hover {
+        border-color: rgba(8, 145, 178, 0.60);
+        box-shadow:
+            inset 3px 0 0 #0891b2,
+            0 8px 24px rgba(6, 182, 212, 0.32);
+    }
+
+    .nav-link--active .material-symbols-outlined {
+        @apply text-primary-container;
+    }
+
+    .sidebar__node {
+        @apply m-space-md mt-0 rounded-card border border-surface-container-highest/60 p-space-md;
+    }
+
+    .sidebar__scrim {
+        @apply fixed inset-0 z-40 hidden bg-surface-container-lowest/70;
+    }
+
+    .main-shell {
+        @apply pl-72 max-lg:pl-0;
+    }
+
+    .topbar {
+        @apply fixed top-0 right-0 left-72 z-40 flex h-16 items-center justify-between
+               border-b border-surface-container-highest/60 bg-surface px-space-lg max-lg:left-0;
+    }
+
+    .topbar__breadcrumb {
+        @apply flex items-center gap-space-sm text-label-md text-label-md text-on-surface-variant;
+    }
+
+    .topbar__shift {
+        @apply hidden items-center gap-space-xs text-label-md text-label-md text-on-surface-variant md:flex;
+    }
+
+    .topbar__actions {
+        @apply flex items-center gap-space-md;
+    }
+
+    .icon-button {
+        @apply relative flex items-center justify-center rounded-md p-2
+               text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface;
+    }
+
+    .icon-button__dot {
+        @apply absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-primary-container;
+    }
+
+    .user-chip {
+        @apply flex items-center gap-space-sm rounded-full py-1 pl-1 pr-space-md transition-colors hover:bg-surface-container;
+    }
+
+    /* ============================ PAGE ============================ */
+
+.page {
+        @apply relative flex min-h-screen w-full flex-col gap-space-md bg-surface
+               px-space-lg pb-space-2xl pt-16 max-lg:px-gutter-sm;
+    }
+
+    .page-header {
+        @apply flex flex-col justify-between gap-space-md rounded-card border
+               border-surface-container-highest/60 bg-surface-container-low p-space-md
+               lg:flex-row lg:items-center;
+    }
+
+    .page-header__title {
+        @apply font-headline-md text-headline-md tracking-tight text-on-surface;
+    }
+
+    /* ============================ PANEL ============================ */
+
+    .panel {
+        @apply relative flex flex-col justify-between rounded-card border
+               border-surface-container-highest/60 bg-surface-container-low p-space-lg;
+    }
+
+    .panel__head {
+        @apply mb-space-lg flex flex-col gap-space-sm sm:flex-row sm:items-center sm:justify-between;
+    }
+
+    .panel__headline {
+        @apply flex items-start gap-space-sm;
+    }
+
+    .panel__icon {
+        @apply shrink-0 text-outline;
+    }
+
+    .panel__title {
+        @apply text-label-lg text-label-lg font-bold text-on-surface;
+    }
+
+    .panel__subtitle {
+        @apply text-body-sm text-body-sm text-outline;
+    }
+
+    /* ============================ STAT CARD ============================ */
+
+    .stat-card {
+        @apply relative flex flex-col justify-between rounded-card border
+               border-surface-container-highest/60 bg-surface-container-low p-space-lg;
+    }
+
+    .stat-card__icon {
+        @apply shrink-0 text-outline;
+    }
+
+    .stat-card__label {
+        @apply text-body-sm text-body-sm text-outline;
+    }
+
+.stat-card__value {
+        @apply mt-1.5 font-headline-md text-headline-md tracking-tight text-on-surface;
+    }
+
+    /* Angka rupiah & timer: Manrope dengan tabular figure supaya kolom angka
+       lurus dan tidak "bergoyang" saat hitung mundup. */
+    .stat-card__value,
+    .station__timer-value,
+    .feed-item__amount {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .stat-card__suffix {
+        @apply text-body-sm text-body-sm text-outline;
+    }
+
+    .stat-card__delta {
+        @apply flex items-center gap-1 text-body-sm text-body-sm text-primary;
+    }
+
+    /* ============================ FILTER ============================ */
+
+    .filter-bar {
+        @apply flex items-center gap-space-xs overflow-x-auto;
+    }
+
+    .filter-chip {
+        @apply shrink-0 rounded-full border border-surface-container-highest/60 px-space-md py-1
+               text-label-md text-label-md text-on-surface-variant transition-colors;
+    }
+
+    .filter-chip:hover {
+        @apply border-surface-container-highest text-on-surface;
+    }
+
+    .filter-chip--active {
+        @apply border-transparent bg-surface-container text-on-surface;
+    }
+
+    /* ============================ STATION ============================ */
+
+    .station {
+        @apply relative flex flex-col justify-between rounded-card border
+               border-surface-container-highest/60 bg-surface-container-low p-space-md;
+    }
+
+    .station[hidden] {
+        @apply hidden;
+    }
+
+    .station__bar {
+        @apply absolute inset-x-0 top-0 h-0.5 rounded-t-card bg-secondary/70;
+    }
+
+    .station__bar--expiring {
+        @apply bg-primary-container;
+    }
+
+    .station__bar--reserved {
+        @apply bg-tertiary/70;
+    }
+
+    .station__bar--available {
+        @apply bg-secondary-container/40;
+    }
+
+    .station__bar--maintenance {
+        @apply bg-outline/40;
+    }
+
+    .station__code {
+        @apply text-label-lg text-label-lg font-bold tracking-tight text-on-surface;
+    }
+
+.station__booth {
+        @apply truncate text-[11px] text-outline;
+    }
+
+.station__booth--rig {
+        @apply text-primary-container;
+    }
+
+.station__state {
+        @apply flex shrink-0 items-center gap-1.5 text-[11px];
+    }
+
+    .station__dot {
+        @apply h-1.5 w-1.5 shrink-0 rounded-full bg-current;
+    }
+
+    .station__media {
+        @apply mt-space-md flex items-center gap-space-sm;
+    }
+
+    .station__cover {
+        @apply h-14 w-12 shrink-0 rounded-md object-cover opacity-90;
+    }
+
+    .station__title {
+        @apply truncate text-label-md text-label-md text-on-surface;
+    }
+
+    .station__owner {
+        @apply truncate text-body-sm text-body-sm text-outline;
+    }
+
+    .station__gear {
+        @apply mt-0.5 flex items-center gap-1 text-[11px] text-outline;
+    }
+
+    .station__gear--accent {
+        @apply text-secondary;
+    }
+
+    /* Blok tengah: unit kosong / maintenance */
+    .station__ready {
+        @apply mt-space-md flex flex-col items-center justify-center gap-1 rounded-md
+               border border-surface-container-highest/50 bg-surface-container-lowest/40 py-space-lg text-center;
+    }
+
+    .station__ready-icon {
+        @apply mb-1 text-outline;
+    }
+
+    /* Blok tengah: detail reservasi */
+    .station__booking {
+        @apply mt-space-md flex flex-col gap-1 rounded-md border border-surface-container-highest/50 p-space-sm;
+    }
+
+    /* Timer */
+    .station__timer {
+        @apply mt-space-md rounded-md border border-surface-container-highest/50 p-space-sm;
+    }
+
+.station__timer-label {
+        @apply text-[11px] text-outline;
+    }
+
+    .station__timer-value {
+        @apply text-label-lg text-label-lg text-on-surface tabular-nums;
+    }
+
+    .station__timer--alert .station__timer-label {
+        @apply text-primary;
+    }
+
+    .station__timer--alert .station__timer-value {
+        @apply text-primary;
+    }
+
+    .progress {
+        @apply h-1 w-full overflow-hidden rounded-full bg-surface-container-highest/60;
+    }
+
+    .progress__bar {
+        @apply h-full rounded-full bg-secondary transition-[width] duration-1000 ease-linear;
+    }
+
+    .progress__bar--alert {
+        @apply bg-primary-container;
+    }
+
+    /* Baris bawah kartu */
+    .station__actions {
+        @apply mt-space-md flex items-center gap-space-xs pt-space-md;
+    }
+
+    .station__footnote {
+        @apply mt-space-md flex items-center justify-between text-body-sm text-body-sm text-outline;
+    }
+
+    /* ============================ TABLE ============================ */
+
+    .table-wrap {
+        @apply overflow-x-auto;
+    }
+
+    .table {
+        @apply w-full border-collapse text-left;
+    }
+
+.table thead th {
+        @apply border-b border-surface-container-highest/60 pb-space-sm text-[11px]
+               font-medium text-outline;
+    }
+
+    .table tbody tr {
+        @apply border-b border-surface-container-highest/30 transition-colors last:border-0;
+    }
+
+    .table tbody tr:hover {
+        @apply bg-surface-container/40;
+    }
+
+    .table td {
+        @apply py-space-sm align-middle;
+    }
+
+.table__code {
+        @apply text-label-md text-label-md text-on-surface;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .table__meta {
+        @apply text-[11px] text-outline;
+    }
+
+    .table__primary {
+        @apply text-label-md text-label-md text-on-surface;
+    }
+
+    .table__secondary {
+        @apply text-body-sm text-body-sm text-outline;
+    }
+
+.table__time {
+        @apply text-body-sm text-body-sm text-outline;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* ============================ BADGE ============================ */
+
+    /* Minimal: teks + titik status, tanpa latar berwarna. */
+.badge {
+        @apply inline-flex items-center gap-1.5 whitespace-nowrap text-[11px];
+    }
+
+    .badge::before {
+        content: '';
+        @apply h-1.5 w-1.5 rounded-full bg-current;
+    }
+
+    .badge--paid {
+        @apply text-secondary;
+    }
+
+    .badge--dp {
+        @apply text-primary;
+    }
+
+    .badge--neutral {
+        @apply text-outline;
+    }
+
+    .badge--accent {
+        @apply text-on-surface;
+    }
+
+    /* ============================ LIVE FEED ============================ */
+
+    .feed-item {
+        @apply flex items-start gap-space-sm border-b border-surface-container-highest/30 py-space-sm first:pt-0 last:border-0 last:pb-0;
+    }
+
+    .feed-item__icon {
+        @apply mt-0.5 shrink-0 text-outline;
+    }
+
+    .feed-item__amount {
+        @apply text-label-md text-label-md font-bold;
+    }
+
+    /* ============================ TELEMETRY ============================ */
+
+    .health-chip {
+        @apply flex items-center gap-space-xs rounded-card border border-surface-container-highest/60 px-space-md py-space-sm;
+    }
+
+.health-chip__label {
+        @apply text-[11px] text-outline;
+    }
+
+.health-chip__value {
+        @apply text-label-md text-label-md text-on-surface;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* ============================ BANNER ============================ */
+
+    .next-banner {
+        @apply mt-space-lg flex flex-col gap-space-sm border-t border-surface-container-highest/60 pt-space-md sm:flex-row sm:items-center sm:justify-between;
+    }
+
+    /* ============================ FLASH MESSAGE ============================ */
+
+    .flash {
+        @apply flex items-start gap-space-sm rounded-card border px-space-md py-space-sm;
+    }
+
+    .flash--success {
+        @apply border-secondary/40 bg-secondary/5 text-secondary;
+    }
+
+    /* ============================ EMPTY STATE ============================
+       Ini kondisi default dashboard sebelum admin menginput unit PS, jadi
+       tampilannya harus Seenib halaman form, bukan area kosong yang aneh. */
+
+    .empty {
+        @apply flex flex-col items-center justify-center gap-space-sm rounded-card border
+               border-dashed border-surface-container-highest bg-surface-container-lowest/30
+               px-space-lg py-space-2xl text-center;
+    }
+
+    .empty--inline {
+        @apply border-0 bg-transparent px-space-md py-space-xl;
+    }
+
+    .empty__icon {
+        @apply flex h-12 w-12 items-center justify-center rounded-full
+               border border-surface-container-highest bg-surface-container-low text-outline;
+    }
+
+    .empty__title {
+        @apply text-label-lg text-label-lg font-bold text-on-surface;
+    }
+
+    .empty__text {
+        @apply max-w-sm text-body-sm text-body-sm text-outline;
+    }
+
+    /* ============================ FORM ============================ */
+
+    .field {
+        @apply flex flex-col gap-1;
+    }
+
+    .field__label {
+        @apply text-label-md text-label-md font-medium text-on-surface-variant;
+    }
+
+    .field__hint {
+        @apply text-[11px] text-outline;
+    }
+
+    .field__error {
+        @apply text-[11px] text-error;
+    }
+
+    .input {
+        @apply w-full rounded-md border border-surface-container-highest/70 bg-surface-container-lowest
+               px-space-sm py-2 text-body-md text-body-md text-on-surface
+               transition-colors placeholder:text-outline/60;
+    }
+
+    .input:hover {
+        @apply border-surface-container-highest;
+    }
+
+    .input:focus {
+        @apply border-secondary/60 outline-none;
+    }
+
+    .input[aria-invalid='true'] {
+        @apply border-error/60;
+    }
+
+    select.input {
+        @apply appearance-none bg-no-repeat pr-space-lg;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23828ab0'%3E%3Cpath d='M5.5 7.5 10 12l4.5-4.5'/%3E%3C/svg%3E");
+        background-position: right 0.5rem center;
+        background-size: 1.1rem;
+    }
+
+    /* Sakelar ringkas: unit hanya untuk reservasi, bukan walk-in. */
+    .switch {
+        @apply flex cursor-pointer items-center gap-space-sm;
+    }
+
+    .switch__control {
+        @apply relative h-5 w-9 shrink-0 rounded-full border border-surface-container-highest
+               bg-surface-container transition-colors;
+    }
+
+    .switch__control::after {
+        content: '';
+        @apply absolute top-0.5 left-0.5 h-3.5 w-3.5 rounded-full bg-outline transition-transform;
+    }
+
+    .switch input:checked + .switch__control {
+        @apply border-secondary/50 bg-secondary/20;
+    }
+
+    .switch input:checked + .switch__control::after {
+        @apply translate-x-4 bg-secondary;
+    }
+
+    .switch input:focus-visible + .switch__control {
+        @apply outline-2 outline-offset-2 outline-secondary;
+    }
+
+    /* ============================ BUTTON ============================ */
+
+    .btn {
+        @apply inline-flex items-center justify-center gap-space-xs rounded-full border
+               border-transparent px-space-md py-1.5 text-label-md text-label-md transition-colors;
+    }
+
+    .btn--grow {
+        @apply flex-1;
+    }
+
+    .btn--lg {
+        @apply px-space-lg py-2;
+    }
+
+    .btn--block {
+        @apply w-full;
+    }
+
+    .btn--primary {
+        @apply bg-primary-container text-on-primary-container;
+    }
+
+    .btn--primary:hover {
+        @apply bg-primary;
+    }
+
+    .btn--accent {
+        @apply bg-primary-container text-on-primary-container;
+    }
+
+    .btn--accent:hover {
+        @apply bg-primary;
+    }
+
+    .btn--ghost {
+        @apply border-surface-container-highest/70 bg-surface-container-low text-on-surface;
+    }
+
+    .btn--ghost:hover {
+        @apply border-surface-container-highest bg-surface-container text-on-surface;
+    }
+
+    .btn--ghost-blue {
+        @apply border-surface-container-highest/70 bg-surface-container-low text-on-surface;
+    }
+
+    .btn--ghost-blue:hover {
+        @apply border-secondary/40 text-secondary;
+    }
+
+    .btn--icon {
+        @apply p-2 text-outline;
+    }
+
+    .btn--icon:hover {
+        @apply text-error;
+    }
+
+    .btn--quiet {
+        @apply border-surface-container-highest/70 px-space-sm text-on-surface;
+    }
+
+    .btn--quiet:hover {
+        @apply bg-surface-container;
+    }
+
+    .btn--link {
+        @apply border-none px-0 text-on-surface-variant;
+    }
+
+    .btn--link:hover {
+        @apply text-on-surface underline underline-offset-4;
+    }
+
+    /* Liquid glass + panel skew khusus tombol di dalam sidebar (mis. Keluar). */
+    .sidebar .btn {
+        @apply relative overflow-hidden rounded-full;
+        z-index: 1;
+        transition: all 0.5s ease-in;
+        border: 1px solid rgba(255, 255, 255, 0.60);
+        background-color: rgba(255, 255, 255, 0.35);
+        background-image: linear-gradient(180deg,
+            rgba(255, 255, 255, 0.55) 0%,
+            rgba(255, 255, 255, 0.12) 55%,
+            rgba(255, 255, 255, 0.30) 100%);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.85),
+            inset 0 -1px 0 rgba(6, 182, 212, 0.12),
+            0 3px 10px rgba(6, 182, 212, 0.14);
+        -webkit-backdrop-filter: blur(14px) saturate(160%);
+        backdrop-filter: blur(14px) saturate(160%);
+        color: var(--color-on-surface);
+    }
+
+    .sidebar .btn::before,
+    .sidebar .btn::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        width: 0;
+        height: 100%;
+        transform: skew(15deg);
+        transition: all 0.5s;
+        z-index: -1;
+    }
+
+    .sidebar .btn::before {
+        left: -10px;
+        background-image: linear-gradient(180deg, #06b6d4 0%, #00a6e0 100%);
+    }
+
+    .sidebar .btn::after {
+        right: -10px;
+        background-image: linear-gradient(180deg, #ff7a36 0%, #ff6b2c 100%);
+    }
+
+    .sidebar .btn:hover::before,
+    .sidebar .btn:hover::after {
+        width: 58%;
+    }
+
+    .sidebar .btn:hover {
+        border-color: rgba(34, 211, 238, 0.55);
+        color: #ffffff;
+        box-shadow:
+            0 8px 22px rgba(6, 182, 212, 0.28),
+            0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    /* ============================ SHIFT CHIP ============================ */
+
+.shift-chip {
+        @apply rounded-full px-space-sm py-1 text-[11px] text-outline transition-colors;
+    }
+
+    .shift-chip:hover {
+        @apply text-on-surface-variant;
+    }
+
+    .shift-chip--active {
+        @apply bg-surface-container text-on-surface;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   5. UTILITY
+   -------------------------------------------------------------------------- */
+@layer utilities {}
+
