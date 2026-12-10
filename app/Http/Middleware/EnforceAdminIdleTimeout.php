@@ -31,7 +31,7 @@ class EnforceAdminIdleTimeout
                 $request->session()->regenerateToken();
 
                 return redirect()
-                    ->route('admin.login')
+                    ->route('login')
                     ->with('status', __('admin.auth.idle_logout'));
             }
         }

@@ -22,11 +22,28 @@ Route::get('/reservasi', [ReservationController::class, 'create'])
 Route::post('/reservasi', [ReservationController::class, 'store'])
     ->name('reservasi.store');
 
-Route::middleware('admin.prefs')->group(function () {
-    Route::get('/admin/login', [AuthController::class, 'showLogin'])
-        ->name('admin.login');
+Route::get('/reservasi-saya', [ReservationController::class, 'history'])
+    ->middleware('auth')
+    ->name('reservasi.saya');
 
-    Route::post('/admin/login', [AuthController::class, 'login']);
+Route::middleware(['guest', 'admin.prefs'])->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])
+        ->name('login');
+
+    Route::post('/login', [AuthController::class, 'login']);
+
+    Route::get('/register', [AuthController::class, 'showRegister'])
+        ->name('register');
+
+    Route::post('/register', [AuthController::class, 'register']);
+});
+
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
+
+Route::middleware('admin.prefs')->group(function () {
+    Route::redirect('/admin/login', '/login')->name('admin.login');
     Route::post('/admin/logout', [AuthController::class, 'logout'])
         ->name('admin.logout');
 });
@@ -40,7 +57,7 @@ Route::middleware('admin.prefs')->group(function () {
 | Unit PS", begitu juga jam operasional yang diatur di halaman yang sama.
 */
 
-Route::middleware(['auth', 'admin.idle', 'admin.prefs'])->group(function () {
+Route::middleware(['auth', 'admin.only', 'admin.idle', 'admin.prefs'])->group(function () {
     Route::get('/admin/dashboard', [DashboardController::class, 'index'])
         ->name('admin.dashboard');
 

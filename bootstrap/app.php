@@ -18,18 +18,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'admin.prefs' => \App\Http\Middleware\ApplyAdminPreferences::class,
             'admin.idle' => \App\Http\Middleware\EnforceAdminIdleTimeout::class,
+            'admin.only' => \App\Http\Middleware\EnsureUserIsAdmin::class,
         ]);
 
-        /*
-         * Rute login admin bernama "admin.login", bukan "login" bawaan Laravel.
-         * Tanpa ini, middleware auth akan memanggil route('login') yang tidak
-         * ada dan tamu yang membuka /admin/dashboard mendapat error 500
-         * alih-alih diarahkan ke halaman login.
-         *
-         * Hanya argvumen guests yang diisi: redirectTo() memakai argumen
-         * positional, jadi menulis redirectTo('/') malah menimpa tujuan tamu.
-         */
-        $middleware->redirectGuestsTo(fn () => route('admin.login'));
+        $middleware->redirectGuestsTo(fn () => route('login'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

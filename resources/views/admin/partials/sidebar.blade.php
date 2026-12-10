@@ -81,7 +81,7 @@
         </div>
 
         {{-- Logout --}}
-        <form method="POST" action="{{ route('admin.logout') }}" class="px-space-md pb-space-md">
+        <form method="POST" action="{{ route('logout') }}" class="px-space-md pb-space-md">
             @csrf
             <button type="submit" class="btn btn--lg btn--block">
                 <span class="material-symbols-outlined text-lg" aria-hidden="true">logout</span>

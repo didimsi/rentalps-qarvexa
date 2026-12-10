@@ -77,6 +77,7 @@ class Reservation extends Model
 
     protected $fillable = [
         'booking_code',
+        'user_id',
         'unit_id',
         'customer_name',
         'customer_phone',
@@ -110,6 +111,11 @@ class Reservation extends Model
     public function unit(): BelongsTo
     {
         return $this->belongsTo(Unit::class);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 
     public function playSessions(): HasMany

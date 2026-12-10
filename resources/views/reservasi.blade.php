@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
@@ -67,6 +67,7 @@
 
             body {
                 overscroll-behavior: none;
+                overflow-x: hidden;
             }
 
             main > :first-child {
@@ -474,7 +475,7 @@
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
 
-<body class="bg-surface font-body text-on-surface-muted antialiased selection:bg-accent-cyan-bright selection:text-on-primary-container">
+<body class="bg-surface font-body text-on-surface-muted antialiased overflow-x-hidden selection:bg-accent-cyan-bright selection:text-on-primary-container">
 
     <!-- Header Navigation -->
     @include('partials.navbar', [
@@ -628,35 +629,35 @@
                                             : 'bg-surface-card border border-surface-border'"
                                         class="p-4 rounded-xl transition-all flex flex-col justify-between min-h-52 text-left group {{ $bookable ? 'cursor-pointer hover:border-accent-cyan/50 hover:bg-surface-card-subtle' : 'cursor-not-allowed opacity-50' }}">
                                         <div class="flex items-start justify-between gap-2">
-                                            <div>
+                                            <div class="min-w-0">
                                                 <span
-                                                    class="font-headline text-2xl font-extrabold tracking-tight group-hover:text-accent-cyan transition-colors {{ $bookable ? 'text-on-surface' : 'text-on-surface-subtle' }}">{{ $unit->station_code }}</span>
+                                                    class="block font-headline text-2xl font-extrabold tracking-tight group-hover:text-accent-cyan transition-colors {{ $bookable ? 'text-on-surface' : 'text-on-surface-subtle' }}">{{ $unit->station_code }}</span>
                                                 @if ($unit->seat_label)
                                                     <span
-                                                        class="font-mono text-[11px] uppercase block mt-0.5 {{ $bookable ? 'text-on-surface-subtle' : 'text-on-surface-subtle' }}">{{ $unit->seat_label }}</span>
+                                                        class="font-mono text-[11px] uppercase block mt-0.5 break-words {{ $bookable ? 'text-on-surface-subtle' : 'text-on-surface-subtle' }}">{{ $unit->seat_label }}</span>
                                                 @endif
                                             </div>
 
                                             <span x-show="unitLiveBooking({{ $unit->id }})" x-cloak
-                                                class="inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1 rounded-full bg-rose-100 border border-rose-300 text-rose-700 font-mono text-[10px] font-bold">
+                                                class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-2.5 py-1 rounded-full bg-rose-100 border border-rose-300 text-rose-700 font-mono text-[10px] font-bold">
                                                 <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
                                                 Tidak tersedia
                                             </span>
 
                                             <span x-show="unitIsSelected({{ $unit->id }}) && ! unitLiveBooking({{ $unit->id }})" x-cloak
-                                                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-accent-cyan-bright text-on-primary-container font-mono text-[11px] font-bold shadow-glow-cyan-sm">
+                                                class="inline-flex shrink-0 items-center gap-1 px-2.5 py-1 rounded-full bg-accent-cyan-bright text-on-primary-container font-mono text-[11px] font-bold shadow-glow-cyan-sm">
                                                 <span class="material-symbols-outlined text-[13px]">check_circle</span>
                                                 Dipilih
                                             </span>
 
                                             <span x-show="! unitIsSelected({{ $unit->id }}) && {{ $bookable ? 'true' : 'false' }} && ! unitLiveBooking({{ $unit->id }})" x-cloak
-                                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-accent-cyan-bright/10 border border-accent-cyan/40 text-accent-cyan font-mono text-[11px]">
+                                                class="inline-flex shrink-0 items-center gap-1.5 px-2.5 py-1 rounded-full bg-accent-cyan-bright/10 border border-accent-cyan/40 text-accent-cyan font-mono text-[11px]">
                                                 <span class="w-1.5 h-1.5 rounded-full bg-accent-cyan-bright shadow-[0_0_6px_#06b6d4]"></span>
                                                 Tersedia
                                             </span>
 
                                             <span x-show="! {{ $bookable ? 'true' : 'false' }}" x-cloak
-                                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-card-high border border-surface-border text-on-surface-subtle font-mono text-[11px]">
+                                                class="inline-flex shrink-0 items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-card-high border border-surface-border text-on-surface-subtle font-mono text-[11px]">
                                                 <span class="w-1.5 h-1.5 rounded-full bg-on-surface-subtle"></span>
                                                 Maintenance
                                             </span>
@@ -1018,11 +1019,11 @@
 
                     <!-- Modal Konfirmasi & Pembayaran -->
                     <div x-show="showConfirm" x-cloak @keydown.escape.window="showConfirm = false"
-                        class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog"
+                        class="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto p-4 pt-24 sm:pt-28 sm:p-6" role="dialog"
                         aria-modal="true" aria-labelledby="modal-konfirmasi-title">
-                        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" @click="showConfirm = false"></div>
+                        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-[2px]" @click="showConfirm = false"></div>
 
-                        <div class="relative z-10 w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-surface-card border border-surface-border shadow-panel p-5 sm:p-7 flex flex-col gap-5"
+                        <div class="relative z-10 w-full max-w-lg max-h-[calc(100vh-7rem)] overflow-y-auto rounded-2xl bg-surface-card border border-surface-border shadow-panel p-5 sm:p-7 flex flex-col gap-5"
                             @click.stop>
                             <!-- Header -->
                             <div class="flex items-start justify-between gap-4">
@@ -1139,268 +1140,192 @@
                             );
                         @endphp
 
-                        <!-- Popup Reservasi Berhasil + Bukti Pembayaran -->
+                                                <!-- Popup Reservasi Berhasil + Bukti Pembayaran -->
                         <div x-show="showSuccess" x-cloak @keydown.escape.window="showSuccess = false"
-                            class="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto p-3 sm:p-6"
+                            class="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto p-4 pt-24 sm:pt-28 sm:p-6"
                             role="dialog" aria-modal="true" aria-labelledby="modal-sukses-title">
-                            <div class="fixed inset-0 bg-black/75 backdrop-blur-sm"></div>
+                            <div class="fixed inset-0 bg-slate-900/45 backdrop-blur-[2px]" @click="showSuccess = false"></div>
 
-                            <div
-                                class="relative z-10 my-auto w-full max-w-4xl overflow-hidden rounded-2xl border border-[#263282] bg-[#121745] p-4 text-slate-100 shadow-[0_24px_80px_rgba(3,6,30,0.85)] sm:p-6">
-                                <button type="button" @click="showSuccess = false"
-                                    class="success-no-print absolute right-3 top-3 z-20 rounded-lg border border-[#263282] bg-[#192160] p-1.5 text-slate-300 transition-colors hover:text-white"
-                                    aria-label="Tutup">
-                                    <span class="material-symbols-outlined text-[20px]">close</span>
-                                </button>
-
-                                <div class="flex flex-col items-center gap-2 pb-4 text-center">
-                                    <div
-                                        class="flex h-14 w-14 items-center justify-center rounded-full border border-[#00d2ff]/50 bg-[#192160] text-emerald-400 shadow-[0_0_30px_rgba(0,210,255,0.28)]">
-                                        <span class="material-symbols-outlined text-3xl">check_circle</span>
+                            <div class="relative z-10 w-full max-w-3xl overflow-hidden rounded-2xl border border-surface-border bg-surface-raised text-on-surface shadow-panel">
+                                <div class="flex items-start justify-between gap-4 border-b border-surface-border bg-gradient-to-r from-emerald-50 via-white to-cyan-50 px-5 py-4 sm:px-6">
+                                    <div class="flex items-start gap-3">
+                                        <div class="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 ring-1 ring-emerald-200">
+                                            <span class="material-symbols-outlined text-[26px]">check_circle</span>
+                                        </div>
+                                        <div>
+                                            <div class="mb-1 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/80 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-emerald-700">
+                                                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500"></span>
+                                                Pembayaran Lunas
+                                            </div>
+                                            <h2 id="modal-sukses-title" class="font-headline text-xl font-extrabold tracking-tight text-on-surface sm:text-2xl">Reservasi Berhasil</h2>
+                                            <p class="mt-1 text-xs leading-relaxed text-on-surface-muted sm:text-sm">Unit sudah dikunci. Simpan bukti ini dan tunjukkan kode booking ke kasir saat check-in.</p>
+                                        </div>
                                     </div>
-                                    <div
-                                        class="inline-flex items-center gap-2 rounded-full border border-[#00d2ff]/40 bg-[#141a4e] px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-emerald-300">
-                                        <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"></span>
-                                        Pembayaran Lunas
-                                    </div>
-                                    <h2 id="modal-sukses-title" class="font-headline text-2xl font-extrabold text-white">
-                                        Reservasi Berhasil
-                                    </h2>
-                                    <p class="max-w-lg text-xs leading-relaxed text-slate-300">
-                                        Unit sudah dikunci sesuai jadwal. Simpan bukti pembayaran ini dengan
-                                        <span class="font-semibold text-[#38bdf8]">screenshot</span> atau
-                                        <span class="font-semibold text-[#38bdf8]">unduh PDF</span>, lalu tunjukkan
-                                        kode booking ke kasir saat check-in.
-                                    </p>
+                                    <button type="button" @click="showSuccess = false"
+                                        class="success-no-print inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-surface-border bg-white text-on-surface-subtle transition-colors hover:text-on-surface"
+                                        aria-label="Tutup">
+                                        <span class="material-symbols-outlined text-[20px]">close</span>
+                                    </button>
                                 </div>
 
-                                <div class="success-no-print mb-4 flex items-start gap-2.5 rounded-xl border border-amber-400/40 bg-amber-500/10 p-3 text-left">
-                                    <span class="material-symbols-outlined mt-0.5 text-[18px] text-amber-300">photo_camera</span>
-                                    <p class="text-xs leading-relaxed text-amber-100">
-                                        <span class="font-bold">Penting:</span> screenshot popup ini atau tekan
-                                        tombol <span class="font-semibold">Unduh PDF</span> sebelum menutup. Bukti
-                                        berisi kode booking, jadwal, dan status pembayaran.
-                                    </p>
-                                </div>
-
-                                <!-- E-Ticket -->
-                                <div id="success-ticket"
-                                    class="overflow-hidden rounded-2xl border border-[#263282] bg-[#192160]">
-                                    <div class="flex h-1.5 w-full overflow-hidden bg-[#263282]">
-                                        <div class="w-2/5 bg-gradient-to-r from-[#ff6525] via-[#ff7a36] to-[#00d2ff]"></div>
-                                        <div class="w-3/5"></div>
+                                <div class="p-4 sm:p-6">
+                                    <div class="success-no-print mb-4 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-left">
+                                        <span class="material-symbols-outlined mt-0.5 text-[18px] text-amber-600">photo_camera</span>
+                                        <p class="text-xs leading-relaxed text-amber-800">
+                                            <span class="font-semibold">Penting:</span> screenshot atau unduh PDF bukti ini sebelum menutup.
+                                        </p>
                                     </div>
 
-                                    <div class="grid grid-cols-1 lg:grid-cols-12">
-                                        <div
-                                            class="flex flex-col gap-5 border-b border-[#263282] p-5 lg:col-span-8 lg:border-b-0 lg:border-r lg:p-6">
-                                            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#263282] pb-3">
-                                                <div class="flex items-center gap-2.5">
-                                                    <div
-                                                        class="flex h-9 w-9 items-center justify-center rounded-lg border border-[#38bdf8]/40 bg-[#141a4e] text-[#ff7a36]">
-                                                        <span class="material-symbols-outlined text-xl">sports_esports</span>
+                                    <!-- E-Ticket -->
+                                    <div id="success-ticket" class="overflow-hidden rounded-2xl border border-surface-border bg-white">
+                                        <div class="h-1.5 w-full bg-gradient-to-r from-brand-orange via-accent-cyan-bright to-emerald-400"></div>
+
+                                        <div class="grid grid-cols-1 md:grid-cols-12">
+                                            <div class="flex flex-col gap-4 border-b border-surface-border p-4 sm:p-5 md:col-span-8 md:border-b-0 md:border-r">
+                                                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-surface-border-subtle pb-3">
+                                                    <div class="flex items-center gap-2.5">
+                                                        <div class="flex h-9 w-9 items-center justify-center rounded-lg border border-accent-cyan-bright/30 bg-surface-card-subtle text-brand-orange">
+                                                            <span class="material-symbols-outlined text-xl">sports_esports</span>
+                                                        </div>
+                                                        <div>
+                                                            <p class="text-xs font-extrabold uppercase tracking-wider text-on-surface">QARVEXA PASS</p>
+                                                            <p class="font-mono text-[10px] uppercase tracking-widest text-accent-cyan">Bukti Reservasi</p>
+                                                        </div>
                                                     </div>
-                                                    <div>
-                                                        <p class="text-xs font-extrabold uppercase tracking-wider text-white">
-                                                            QARVEXA PASS</p>
-                                                        <p class="font-mono text-[10px] uppercase tracking-widest text-[#38bdf8]">
-                                                            Bukti Reservasi Resmi</p>
+                                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-700">
+                                                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                                                        Dikonfirmasi
+                                                    </span>
+                                                </div>
+
+                                                <div class="flex flex-col justify-between gap-4 rounded-xl border border-surface-border bg-surface-card-subtle/60 p-4 sm:flex-row sm:items-center">
+                                                    <div class="flex flex-col gap-1">
+                                                        <div class="flex flex-wrap items-center gap-2">
+                                                            @if ($successUnit?->seat_label)
+                                                                <span class="rounded border border-brand-orange/25 bg-brand-orange/10 px-2 py-0.5 font-mono text-[10px] uppercase text-brand-orange">{{ $successUnit->seat_label }}</span>
+                                                            @endif
+                                                            <span class="text-[11px] text-on-surface-muted">{{ $successUnit?->consoleType?->name ?? 'PlayStation' }}</span>
+                                                        </div>
+                                                        <h3 class="font-headline text-2xl font-extrabold tracking-tight text-on-surface sm:text-3xl">
+                                                            {{ $successUnit?->station_code ?? '-' }}
+                                                            <span class="material-symbols-outlined align-middle text-xl text-accent-cyan-bright">verified</span>
+                                                        </h3>
+                                                        <p class="text-[11px] text-on-surface-muted">{{ $successUnit?->display?->summary() ?: 'Unit siap dimainkan sesuai jadwal.' }}</p>
+                                                    </div>
+                                                    <div class="flex min-w-[120px] flex-col items-start gap-0.5 rounded-xl border border-surface-border bg-white px-4 py-3 sm:items-end">
+                                                        <span class="font-mono text-[10px] uppercase tracking-wider text-on-surface-subtle">Durasi Main</span>
+                                                        <span class="font-mono text-lg font-bold text-brand-orange">{{ $successDuration ?: $successReservation->duration_minutes.' Menit' }}</span>
+                                                        <span class="text-[10px] text-on-surface-subtle">{{ $successReservation->duration_minutes }} Menit</span>
                                                     </div>
                                                 </div>
-                                                <span
-                                                    class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/50 bg-emerald-950/60 px-2.5 py-1 text-[10px] font-semibold text-emerald-300">
-                                                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                                                    Dikonfirmasi
-                                                </span>
-                                            </div>
 
-                                            <div
-                                                class="relative flex flex-col justify-between gap-4 overflow-hidden rounded-xl border border-[#263282] bg-[#141a4e] p-4 sm:flex-row sm:items-center">
-                                                <div class="relative z-10 flex flex-col gap-1">
-                                                    <div class="flex flex-wrap items-center gap-2">
-                                                        @if ($successUnit?->seat_label)
-                                                            <span
-                                                                class="rounded border border-[#ff6525]/50 bg-[#ff6525]/20 px-2 py-0.5 font-mono text-[10px] uppercase text-[#ffb59a]">{{ $successUnit->seat_label }}</span>
-                                                        @endif
-                                                        <span class="text-[11px] text-slate-300">
-                                                            {{ $successUnit?->consoleType?->name ?? 'PlayStation' }}
+                                                <div class="grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-3">
+                                                    <div class="flex flex-col gap-0.5">
+                                                        <span class="font-mono text-[9px] uppercase tracking-wider text-on-surface-subtle">Kode Booking</span>
+                                                        <span class="font-mono text-xs font-bold text-on-surface">{{ $successReservation->booking_code }}</span>
+                                                    </div>
+                                                    <div class="flex flex-col gap-0.5">
+                                                        <span class="font-mono text-[9px] uppercase tracking-wider text-on-surface-subtle">Nama Pemesan</span>
+                                                        <span class="truncate text-xs font-semibold text-on-surface">{{ $successReservation->customer_name }}</span>
+                                                    </div>
+                                                    <div class="flex flex-col gap-0.5">
+                                                        <span class="font-mono text-[9px] uppercase tracking-wider text-on-surface-subtle">Tanggal</span>
+                                                        <span class="text-xs font-medium text-on-surface">{{ $successReservation->scheduled_start->translatedFormat('d M Y') }}</span>
+                                                    </div>
+                                                    <div class="flex flex-col gap-0.5">
+                                                        <span class="font-mono text-[9px] uppercase tracking-wider text-on-surface-subtle">Waktu Sesi</span>
+                                                        <span class="font-mono text-xs font-bold text-accent-cyan">{{ $successReservation->scheduled_start->format('H:i') }} - {{ $successReservation->scheduled_end->format('H:i') }} WIB</span>
+                                                    </div>
+                                                    <div class="flex flex-col gap-0.5">
+                                                        <span class="font-mono text-[9px] uppercase tracking-wider text-on-surface-subtle">Status Bayar</span>
+                                                        <span class="inline-flex flex-wrap items-center gap-1.5">
+                                                            <span class="font-mono text-xs font-bold text-emerald-700">{{ $rupiah($successReservation->paid_amount) }}</span>
+                                                            <span class="rounded border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 font-mono text-[9px] text-emerald-700">LUNAS</span>
                                                         </span>
                                                     </div>
-                                                    <h3
-                                                        class="font-headline text-3xl font-extrabold tracking-tight text-white">
-                                                        {{ $successUnit?->station_code ?? '-' }}
-                                                        <span
-                                                            class="material-symbols-outlined align-middle text-xl text-[#38bdf8]">verified</span>
-                                                    </h3>
-                                                    <p class="text-[11px] text-slate-300">
-                                                        {{ $successUnit?->display?->summary() ?: 'Unit siap dimainkan sesuai jadwal.' }}
-                                                    </p>
+                                                    <div class="flex flex-col gap-0.5">
+                                                        <span class="font-mono text-[9px] uppercase tracking-wider text-on-surface-subtle">Metode</span>
+                                                        <span class="text-xs font-semibold text-on-surface">{{ $successReservation->payment_method }}</span>
+                                                    </div>
                                                 </div>
-                                                <div
-                                                    class="relative z-10 flex min-w-[110px] flex-col items-start gap-0.5 rounded-xl border border-[#263282] bg-[#192160] px-4 py-3 sm:items-end">
-                                                    <span class="font-mono text-[10px] uppercase tracking-wider text-[#38bdf8]">Durasi
-                                                        Main</span>
-                                                    <span
-                                                        class="font-mono text-lg font-bold text-[#ff7a36]">{{ $successDuration ?: $successReservation->duration_minutes.' Menit' }}</span>
-                                                    <span class="text-[10px] text-slate-300">{{ $successReservation->duration_minutes }}
-                                                        Menit</span>
+
+                                                <div class="flex flex-col gap-1.5 border-t border-surface-border-subtle pt-3">
+                                                    <div class="flex items-center justify-between font-mono text-[10px] text-on-surface-muted">
+                                                        <span>Check-in {{ $successReservation->scheduled_start->copy()->subMinutes(10)->format('H:i') }}</span>
+                                                        <span class="font-semibold text-accent-cyan">{{ $successReservation->scheduled_start->format('H:i') }} - {{ $successReservation->scheduled_end->format('H:i') }} WIB</span>
+                                                        <span>Selesai</span>
+                                                    </div>
+                                                    <div class="flex h-2 w-full overflow-hidden rounded-full bg-surface-card-high">
+                                                        <div class="h-full w-1/4 bg-amber-300"></div>
+                                                        <div class="h-full w-2/4 bg-accent-cyan-bright"></div>
+                                                        <div class="h-full w-1/4 bg-emerald-400"></div>
+                                                    </div>
                                                 </div>
                                             </div>
 
-                                            <div class="grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-3">
-                                                <div class="flex flex-col gap-0.5">
-                                                    <span
-                                                        class="font-mono text-[9px] uppercase tracking-wider text-slate-400">Kode
-                                                        Booking</span>
-                                                    <span
-                                                        class="font-mono text-xs font-bold text-white">{{ $successReservation->booking_code }}</span>
+                                            <div class="flex flex-col items-center justify-between gap-4 bg-surface-card-subtle/50 p-4 text-center sm:p-5 md:col-span-4">
+                                                <div class="flex w-full items-center justify-between border-b border-surface-border-subtle pb-2">
+                                                    <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-accent-cyan">Kode Check-in</span>
+                                                    <span class="material-symbols-outlined text-sm text-accent-cyan">vpn_key</span>
                                                 </div>
-                                                <div class="flex flex-col gap-0.5">
-                                                    <span
-                                                        class="font-mono text-[9px] uppercase tracking-wider text-slate-400">Nama
-                                                        Pemesan</span>
-                                                    <span
-                                                        class="truncate text-xs font-semibold text-white">{{ $successReservation->customer_name }}</span>
-                                                </div>
-                                                <div class="flex flex-col gap-0.5">
-                                                    <span
-                                                        class="font-mono text-[9px] uppercase tracking-wider text-slate-400">Tanggal
-                                                        Bermain</span>
-                                                    <span
-                                                        class="text-xs font-medium text-white">{{ $successReservation->scheduled_start->translatedFormat('l, d F Y') }}</span>
-                                                </div>
-                                                <div class="flex flex-col gap-0.5">
-                                                    <span
-                                                        class="font-mono text-[9px] uppercase tracking-wider text-slate-400">Waktu
-                                                        Sesi</span>
-                                                    <span class="font-mono text-xs font-bold text-[#38bdf8]">
-                                                        {{ $successReservation->scheduled_start->format('H:i') }} -
-                                                        {{ $successReservation->scheduled_end->format('H:i') }} WIB
-                                                    </span>
-                                                </div>
-                                                <div class="flex flex-col gap-0.5">
-                                                    <span
-                                                        class="font-mono text-[9px] uppercase tracking-wider text-slate-400">Status
-                                                        Bayar</span>
-                                                    <span class="inline-flex flex-wrap items-center gap-1.5">
-                                                        <span
-                                                            class="font-mono text-xs font-bold text-emerald-400">{{ $rupiah($successReservation->paid_amount) }}</span>
-                                                        <span
-                                                            class="rounded border border-emerald-500/40 bg-emerald-950/60 px-1.5 py-0.5 font-mono text-[9px] text-emerald-300">LUNAS</span>
-                                                    </span>
-                                                </div>
-                                                <div class="flex flex-col gap-0.5">
-                                                    <span
-                                                        class="font-mono text-[9px] uppercase tracking-wider text-slate-400">Metode</span>
-                                                    <span
-                                                        class="text-xs font-semibold text-white">{{ $successReservation->payment_method }}</span>
-                                                </div>
-                                            </div>
 
-                                            <div class="flex flex-col gap-1.5 border-t border-[#263282] pt-3">
-                                                <div
-                                                    class="flex items-center justify-between font-mono text-[10px] text-slate-300">
-                                                    <span>Check-in</span>
-                                                    <span class="font-semibold text-[#38bdf8]">
-                                                        {{ $successReservation->scheduled_start->copy()->subMinutes(10)->format('H:i') }}
-                                                        WIB</span>
-                                                    <span>Checkout
-                                                        {{ $successReservation->scheduled_end->format('H:i') }}</span>
+                                                <div class="flex w-full flex-col items-center gap-2">
+                                                    <span class="text-[10px] text-on-surface-muted">Tunjukkan ke staf saat tiba</span>
+                                                    <div class="w-full rounded-xl border border-accent-cyan-bright/30 bg-white p-4 shadow-sm">
+                                                        <p class="font-mono text-[9px] uppercase tracking-widest text-on-surface-subtle">Booking Code</p>
+                                                        <p class="mt-1 select-all font-mono text-xl font-extrabold tracking-[0.18em] text-accent-cyan">{{ $successReservation->booking_code }}</p>
+                                                    </div>
+                                                    <button type="button" @click="copySuccessCode()"
+                                                        class="success-no-print inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-white px-3 py-1.5 font-mono text-xs text-on-surface-muted transition-colors hover:border-accent-cyan/40 hover:text-on-surface">
+                                                        <span class="material-symbols-outlined text-xs" x-text="copied ? 'check' : 'content_copy'"></span>
+                                                        <span x-text="copied ? 'Tersalin!' : 'Salin Kode'"></span>
+                                                    </button>
                                                 </div>
-                                                <div
-                                                    class="flex h-2 w-full overflow-hidden rounded-full border border-[#263282] bg-[#0e1338]">
-                                                    <div class="h-full w-1/4 bg-[#2563eb]"></div>
-                                                    <div class="h-full w-2/4 bg-[#00d2ff]"></div>
-                                                    <div class="h-full w-1/4 bg-emerald-400"></div>
+
+                                                <div class="flex w-full items-center justify-between gap-2 rounded-lg border border-surface-border bg-white px-3 py-2.5">
+                                                    <div class="flex flex-col items-start gap-0.5">
+                                                        <span class="font-mono text-[9px] uppercase tracking-wider text-on-surface-subtle">Status Sesi</span>
+                                                        <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
+                                                            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                                                            Siap Dipakai
+                                                        </span>
+                                                    </div>
+                                                    <div class="h-6 w-px bg-surface-border"></div>
+                                                    <div class="flex flex-col items-end gap-0.5">
+                                                        <span class="font-mono text-[9px] uppercase tracking-wider text-on-surface-subtle">Pemain</span>
+                                                        <span class="text-xs font-bold text-on-surface">{{ $successReservation->guest_count }} Orang</span>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
+                                    </div>
 
-                                        <div
-                                            class="flex flex-col items-center justify-between gap-4 bg-[#141a4e] p-5 text-center lg:col-span-4 lg:p-6">
-                                            <div class="flex w-full items-center justify-between border-b border-[#263282] pb-2">
-                                                <span
-                                                    class="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#38bdf8]">Kode
-                                                    Check-in</span>
-                                                <span class="material-symbols-outlined text-sm text-[#38bdf8]">vpn_key</span>
-                                            </div>
-
-                                            <div class="flex w-full flex-col items-center gap-2">
-                                                <span class="text-[10px] text-slate-300">Tunjukkan ke staf saat tiba</span>
-                                                <div
-                                                    class="w-full rounded-xl border-2 border-[#00d2ff]/50 bg-[#0e1338] p-4 shadow-[0_0_24px_rgba(0,210,255,0.2)]">
-                                                    <p class="font-mono text-[9px] uppercase tracking-widest text-slate-400">
-                                                        Unique Check-in Code</p>
-                                                    <p class="mt-0.5 select-all font-mono text-xl font-extrabold tracking-widest text-[#00d2ff]">
-                                                        {{ $successReservation->booking_code }}</p>
-                                                </div>
-                                                <button type="button" @click="copySuccessCode()"
-                                                    class="success-no-print inline-flex items-center gap-1.5 rounded-lg border border-[#263282] bg-[#192160] px-3 py-1.5 font-mono text-xs text-slate-200 transition-colors hover:border-[#38bdf8]/50">
-                                                    <span class="material-symbols-outlined text-xs"
-                                                        x-text="copied ? 'check' : 'content_copy'"></span>
-                                                    <span x-text="copied ? 'Tersalin!' : 'Salin Kode'"></span>
-                                                </button>
-                                            </div>
-
-                                            <div
-                                                class="flex w-full items-center justify-between gap-2 rounded-lg border border-[#263282] bg-[#192160] px-3 py-2.5">
-                                                <div class="flex flex-col items-start gap-0.5">
-                                                    <span
-                                                        class="font-mono text-[9px] uppercase tracking-wider text-slate-400">Status
-                                                        Sesi</span>
-                                                    <span
-                                                        class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-400">
-                                                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                                                        Siap Dipakai
-                                                    </span>
-                                                </div>
-                                                <div class="h-6 w-px bg-[#263282]"></div>
-                                                <div class="flex flex-col items-end gap-0.5">
-                                                    <span
-                                                        class="font-mono text-[9px] uppercase tracking-wider text-slate-400">Pemain</span>
-                                                    <span class="text-xs font-bold text-white">{{ $successReservation->guest_count }}
-                                                        Orang</span>
-                                                </div>
-                                            </div>
-
-                                            <div
-                                                class="flex w-full items-center justify-center gap-1.5 border-t border-[#263282] pt-3 text-[10px] text-slate-300">
-                                                <span class="material-symbols-outlined text-xs text-emerald-400">verified_user</span>
-                                                <span class="font-mono text-[10px] text-[#38bdf8]">Enkripsi
-                                                    Terverifikasi</span>
-                                            </div>
+                                    <div class="success-no-print mt-4 flex flex-col gap-3">
+                                        <div x-show="showScreenshotTip" x-cloak class="rounded-xl border border-surface-border bg-surface-card-subtle p-3 text-xs text-on-surface-muted">
+                                            Tekan <span class="font-semibold text-on-surface">Windows + Shift + S</span> untuk screenshot area bukti, lalu simpan.
                                         </div>
-                                    </div>
-                                </div>
 
-                                <div class="success-no-print mt-4 flex flex-col gap-3">
-                                    <div x-show="showScreenshotTip" x-cloak
-                                        class="rounded-xl border border-[#38bdf8]/40 bg-[#141a4e] p-3 text-xs text-slate-200">
-                                        Tekan <span class="font-semibold text-white">Windows + Shift + S</span> (atau
-                                        tombol screenshot di perangkat Anda), pilih area e-ticket di atas, lalu simpan
-                                        gambarnya sebagai bukti pembayaran.
-                                    </div>
-
-                                    <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
-                                        <button type="button" @click="printSuccess()"
-                                            class="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#ff6525] to-[#ff7a36] px-5 py-3 text-xs font-semibold text-white shadow-[0_0_18px_rgba(255,101,37,0.35)] transition-all hover:brightness-110">
-                                            <span class="material-symbols-outlined text-base">download</span>
-                                            Unduh PDF / Bukti Pembayaran
-                                        </button>
-                                        <button type="button" @click="showScreenshotTip = ! showScreenshotTip"
-                                            class="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-[#263282] bg-[#192160] px-4 py-3 text-xs font-medium text-slate-200 transition-colors hover:border-[#38bdf8]/50 hover:text-white">
-                                            <span class="material-symbols-outlined text-base">photo_camera</span>
-                                            Cara Screenshot
-                                        </button>
-                                        <button type="button" @click="showSuccess = false"
-                                            class="inline-flex items-center justify-center rounded-lg border border-[#263282] bg-transparent px-4 py-3 text-xs font-medium text-slate-300 transition-colors hover:text-white">
-                                            Tutup
-                                        </button>
+                                        <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+                                            <button type="button" @click="printSuccess()"
+                                                class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-accent-cyan-bright px-5 py-3 text-sm font-semibold text-white shadow-glow-cyan-sm transition-all hover:bg-accent-cyan">
+                                                <span class="material-symbols-outlined text-[18px]">download</span>
+                                                Unduh PDF / Bukti
+                                            </button>
+                                            <button type="button" @click="showScreenshotTip = ! showScreenshotTip"
+                                                class="inline-flex items-center justify-center gap-2 rounded-xl border border-surface-border bg-white px-4 py-3 text-sm font-medium text-on-surface-muted transition-colors hover:text-on-surface">
+                                                <span class="material-symbols-outlined text-[18px]">photo_camera</span>
+                                                Cara Screenshot
+                                            </button>
+                                            <button type="button" @click="showSuccess = false"
+                                                class="inline-flex items-center justify-center rounded-xl border border-surface-border bg-white px-4 py-3 text-sm font-medium text-on-surface-muted transition-colors hover:text-on-surface">
+                                                Tutup
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    @endif
+                    @endif@endif
                 </form>
             </section>
         </div>

@@ -19,6 +19,28 @@ use Illuminate\View\View;
 
 class ReservationController extends Controller
 {
+    public function history(): View
+    {
+        App::setLocale('id');
+        Carbon::setLocale('id');
+
+        $reservations = Reservation::query()
+            ->with(['unit.consoleType', 'unit.display'])
+            ->where('user_id', auth()->id())
+            ->orderByDesc('scheduled_start')
+            ->get();
+
+        $operatingHours = OperatingHour::week();
+        $todayHours = OperatingHour::today($operatingHours);
+
+        return view('reservasi-saya', [
+            'reservations' => $reservations,
+            'isOpenNow' => OperatingHour::isOpenNow($operatingHours),
+            'nextOpening' => OperatingHour::nextOpening($operatingHours),
+            'todayHours' => $todayHours,
+        ]);
+    }
+
     public function create(): View
     {
         /* Halaman publik selalu berbahasa Indonesia, terlepas dari bahasa
@@ -277,6 +299,7 @@ class ReservationController extends Controller
         ) {
             $reservation = Reservation::create([
                 'booking_code' => $bookingCode,
+                'user_id' => auth()->id(),
                 'unit_id' => $unit->id,
                 'customer_name' => trim($validated['customer_name']),
                 'customer_phone' => $this->clean($validated['customer_phone'] ?? null),
